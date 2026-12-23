@@ -13,6 +13,17 @@ h1 span { display: block; }
 .cartao h2 { align-self: end; max-width: 16ch; }
 .cartao p { align-self: start; font-size: 1.12rem; }
 
+/* parada, a história das peças vira uma página de quatro quadros */
+@media (min-width: 861px) {
+  html:not(.vivo) .palco { display: grid; grid-template-columns: 1fr 1fr; }
+  html:not(.vivo) .abertura { grid-column: 1 / -1; }
+  html:not(.vivo) .passo { padding: 9vh var(--margem) 5vh; }
+  html:not(.vivo) .cartao { grid-template-columns: 1fr; gap: 20px; }
+  html:not(.vivo) .cartao .mini { grid-row: auto; height: 300px; }
+  html:not(.vivo) .cartao .mini .pd { width: auto; height: 100%; }
+  html:not(.vivo) .cartao h2 { font-size: clamp(1.8rem, 3vw, 2.9rem); }
+}
+
 /* Com 3D: a tela fica presa e os cartões passam por cima. */
 .vivo .palco { position: relative; }
 .vivo .tela { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; }

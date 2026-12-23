@@ -19,8 +19,18 @@ addEventListener("scroll", () => {
   antes = y;
 }, { passive: true });
 
-if (document.documentElement.classList.contains("vivo")) {
-  import("./parede.js").then((m) => m.ligar()).catch((e) => { console.warn("Sem 3D:", e.message); document.documentElement.classList.remove("vivo"); });
+// sem 3D a página fica completa, e a parede desenhada da abertura continua dando seu quarto de volta
+const raiz = document.documentElement, movimento = raiz.classList.contains("vivo");
+function sem3D() {
+  if (!raiz.classList.contains("vivo")) return;
+  raiz.classList.remove("vivo");
+  const svg = document.querySelector(".abertura-parede svg");
+  let vez = 0;
+  setInterval(() => { if (!document.hidden && scrollY < innerHeight) gira(svg, (c, r) => (c + r) % 3 === vez % 3); vez++; }, 2200);
+}
+if (movimento) {
+  document.getElementById("parede").addEventListener("webglcontextlost", sem3D);
+  import("./parede.js").then((m) => m.ligar()).catch((e) => { console.warn("Sem 3D:", e.message); sem3D(); });
 }
 
 forno();
@@ -31,4 +41,4 @@ colecao(document.getElementById("paineis"), vestirCozinha);
 
 // a parede do fim dá um quarto de volta cada vez que entra na tela
 const fim = document.querySelector(".fim-parede");
-if (document.documentElement.classList.contains("vivo")) new IntersectionObserver(([e]) => { if (e.isIntersecting) gira(fim.querySelector("svg")); }, { threshold: .4 }).observe(fim);
+if (movimento) new IntersectionObserver(([e]) => { if (e.isIntersecting) gira(fim.querySelector("svg")); }, { threshold: .4 }).observe(fim);

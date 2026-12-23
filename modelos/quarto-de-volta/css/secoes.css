@@ -26,7 +26,8 @@
 
 /* ---------- a cozinha: a pessoa gira cada azulejo ---------- */
 .montar { background: var(--reboco); }
-.bancada { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: 52px; padding-right: var(--margem); align-items: center; }
+.bancada { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: 52px; padding-right: var(--margem); align-items: start; }
+.controles { position: sticky; top: 90px; }
 .cozinha { background: #bcd4ec; overflow: hidden; }
 .prateleira { padding-top: 34px; margin-bottom: 26px; }
 .prateleira svg, .pia svg { width: 100%; height: auto; }
@@ -63,7 +64,7 @@
   .prateleira svg { height: 84px; }
   .pia svg { height: 160px; }
   .pia { margin-top: -88px; }
-  .controles { padding: 32px var(--margem) 0; }
+  .controles { position: static; padding: 32px var(--margem) 0; }
   .controles fieldset { margin-bottom: 26px; }
   .resumo { min-height: 0; }
 }

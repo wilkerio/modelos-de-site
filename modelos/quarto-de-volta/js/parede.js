@@ -79,10 +79,10 @@ export function ligar() {
   });
 
   // ---------- medidas da tela ----------
-  let W = 1, H = 1, alto = 1, estreito = false, quadros = [];
+  let folego = 0, sujo = true, W = 1, H = 1, alto = 1, estreito = false, quadros = [];
   function medir() {
     W = tela.clientWidth; H = tela.clientHeight; alto = innerHeight; estreito = W <= 860;
-    render.setPixelRatio(Math.min(devicePixelRatio || 1, estreito ? 1.5 : 1.75)); render.setSize(W, H, false);
+    sujo = true; render.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5) * [1, .75, .55][folego]); render.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix();
     // cada quadro: ponto da parede (x,y), tamanho da peça em px e onde esse ponto cai na tela
     const P = Math.max(W / 8.6, H / 6), baixo = document.querySelector(".abertura .botao").getBoundingClientRect().bottom + scrollY;
@@ -124,7 +124,7 @@ export function ligar() {
 
   // ---------- quadro a quadro ----------
   const o = new THREE.Object3D(), nada = new THREE.Matrix4().makeScale(0, 0, 0);
-  let rol = null, mx = 0, my = 0, ax = 0, ay = 0, ligado = false, t0 = 0, relogio = 0, sujo = true, vista = null, tempoIni = 0;
+  let rol = null, mx = 0, my = 0, ax = 0, ay = 0, ligado = false, t0 = 0, relogio = 0, vista = null, tempoIni = 0;
   function camera(s) {
     let i = 0; while (i < quadros.length - 2 && s > quadros[i + 1].s) i++;
     const A = quadros[i], B = quadros[i + 1], folga = i === 0 ? [.12, .8] : [.3, .74], e = suave(A.s + (B.s - A.s) * folga[0], A.s + (B.s - A.s) * folga[1], s);
@@ -138,15 +138,29 @@ export function ligar() {
     const vao = Math.max(W, H) / px * .62 + 1; if (Math.abs(vao - sol.shadow.camera.right) > .4) { Object.assign(sol.shadow.camera, { left: -vao, right: vao, top: vao, bottom: -vao }); sol.shadow.camera.updateProjectionMatrix(); }
     vista = { px, ...v };
   }
+  // computador fraco: baixa a definição da cena em vez de engasgar
+  let lentos = 0, contados = 0;
+  function medirFolego(ms) {
+    if (folego > 1 || ms > 1500) return;
+    lentos += ms; if (++contados < 8) return;
+    if (lentos / contados > 42) { folego++; const l = 2048 >> folego; sol.shadow.mapSize.set(l, l); sol.shadow.map?.dispose(); sol.shadow.map = null; medir(); }
+    lentos = contados = 0;
+  }
+  let desenhou = false;
   function desenhar(agora) {
     if (!ligado) return; requestAnimationFrame(desenhar);
-    const dt = Math.min(.05, (agora - t0) / 1000 || 0); t0 = agora; relogio += dt; const t = relogio;
+    if (desenhou) medirFolego(agora - t0);
+    const dt = Math.min(.1, (agora - t0) / 1000 || 0); t0 = agora; relogio += dt; const t = relogio;
     const alvoS = lim((scrollY - palco.offsetTop) / alto / 4) * 4;
     rol = rol === null ? alvoS : rol + (alvoS - rol) * (1 - Math.exp(-dt * 9));
     if (Math.abs(alvoS - rol) > 1.2) rol = alvoS;
     ax += (mx - ax) * dt * 4; ay += (my - ay) * dt * 4;
-    const s = rol; camera(s);
+    const s = rol;
     if ((s < .12 || s > 3.75) && t > proxima) { soltarOnda(t); proxima = t + 4.4; }
+    // nada mudou desde o último quadro: não gasta bateria
+    desenhou = sujo || t - tempoIni < 3 || Math.abs(alvoS - rol) > .0004 || Math.abs(mx - ax) + Math.abs(my - ay) > .002 || az.some((a) => a.voltas.length);
+    if (!desenhou) return;
+    sujo = false; camera(s);
     const historia = suave(.15, .7, s);
     for (const a of az) {
       // giros soltos no tempo
@@ -195,5 +209,5 @@ export function ligar() {
   // só trabalha quando aparece
   new IntersectionObserver(([e]) => { const liga = e.isIntersecting; if (liga && !ligado) { ligado = true; t0 = performance.now(); requestAnimationFrame(desenhar); } ligado = liga; }).observe(tela);
   document.addEventListener("visibilitychange", () => { t0 = performance.now(); });
-  tela.addEventListener("webglcontextlost", () => { ligado = false; document.documentElement.classList.remove("vivo"); });
+  tela.addEventListener("webglcontextlost", () => { ligado = false; });
 }

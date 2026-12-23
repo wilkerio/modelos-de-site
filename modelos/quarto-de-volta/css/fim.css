@@ -33,7 +33,7 @@
 .sala { fill: var(--reboco); }
 .chao, .cota { stroke: var(--tinta); stroke-width: 2; fill: none; }
 .cota { stroke-width: 1.5; }
-.banco { fill: var(--barro); }
+.banco { fill: var(--ipe); stroke: var(--tinta); stroke-width: 1.5; }
 
 /* ---------- dúvidas ---------- */
 .duvidas { padding: clamp(80px, 13vh, 150px) var(--margem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 36px 6vw; }
