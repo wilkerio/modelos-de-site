@@ -18,3 +18,6 @@ addEventListener("scroll", () => {
 if (document.documentElement.classList.contains("vivo")) {
   import("./parede.js").then((m) => m.ligar()).catch((e) => { console.warn("Sem 3D:", e.message); document.documentElement.classList.remove("vivo"); });
 }
+
+import { colecao } from "./colecao.js";
+colecao(document.getElementById("paineis"), () => {});

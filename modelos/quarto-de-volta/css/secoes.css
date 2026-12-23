@@ -1,2 +1,25 @@
-/* entra nas próximas etapas */
-.colecao, .montar, .forno, .medidas, .duvidas { padding: clamp(80px, 12vh, 150px) 0; }
+.colecao, .montar, .forno { padding: clamp(80px, 13vh, 150px) 0; }
+
+/* ---------- as cinco peças: tiras de parede que abrem ---------- */
+.colecao { background: var(--porcelana); position: relative; }
+.paineis { display: flex; height: min(76vh, 720px); min-height: 520px; margin-top: 56px; gap: 6px; padding: 0 6px; }
+.painel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; cursor: pointer; background: var(--f); transition: flex-grow .7s cubic-bezier(.3, .9, .3, 1); }
+.painel.aberto { flex-grow: 3.4; }
+.painel-parede { position: absolute; inset: 0; display: grid; place-items: center; }
+.painel-parede .pd { width: auto; height: 112%; flex: none; aspect-ratio: 12 / 8; }
+.placa { position: absolute; left: 0; bottom: 0; background: var(--porcelana); padding: 18px 20px; max-width: 100%; }
+.placa h3 button { all: unset; cursor: pointer; font: inherit; font-size: clamp(1.15rem, 1.7vw, 1.6rem); color: var(--tinta); }
+.placa h3 button:focus-visible { outline: 3px solid var(--ipe); outline-offset: 4px; }
+.mais { display: none; width: 290px; max-width: 100%; }
+.aberto .mais { display: block; }
+.mais p { margin-top: 10px; line-height: 1.4; }
+.mais .preco { font-weight: 700; }
+.mais a { display: inline-block; padding: 8px 0 2px; font-weight: 700; color: var(--cobalto); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+@media (max-width: 860px) {
+  .paineis { flex-direction: column; height: auto; min-height: 0; margin-top: 36px; }
+  .painel { flex: none; height: 118px; transition: height .6s cubic-bezier(.3, .9, .3, 1); }
+  .painel.aberto { height: 400px; }
+  .painel-parede .pd { width: 210%; height: auto; }
+  .placa { padding: 13px 16px; }
+}

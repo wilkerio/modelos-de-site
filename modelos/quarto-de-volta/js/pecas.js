@@ -26,11 +26,11 @@ const sorte = (c, r) => { const n = Math.sin(c * 127.1 + r * 311.7) * 43758.5453
 const m = (n, d) => ((n % d) + d) % d;
 // quantos quartos de volta cada posição recebe
 export const ARRANJOS = {
-  roda: { nome: "Roda", k: (c, r) => [[2, 3], [1, 0]][m(r, 2)][m(c, 2)] },
-  fila: { nome: "Fila", k: () => 0 },
-  onda: { nome: "Onda", k: (c, r) => (m(c + r, 2) ? 1 : 3) },
-  catavento: { nome: "Cata-vento", k: (c, r) => [[0, 1], [3, 2]][m(r, 2)][m(c, 2)] },
-  acaso: { nome: "Acaso", k: (c, r) => Math.floor(sorte(c + 3, r + 7) * 4) },
+  roda: { nome: "Roda", frase: "em roda", k: (c, r) => [[2, 3], [1, 0]][m(r, 2)][m(c, 2)] },
+  fila: { nome: "Fila", frase: "em fila", k: () => 0 },
+  onda: { nome: "Onda", frase: "em onda", k: (c, r) => (m(c + r, 2) ? 1 : 3) },
+  catavento: { nome: "Cata-vento", frase: "em cata-vento", k: (c, r) => [[0, 1], [3, 2]][m(r, 2)][m(c, 2)] },
+  acaso: { nome: "Acaso", frase: "ao acaso", k: (c, r) => Math.floor(sorte(c + 3, r + 7) * 4) },
 };
 export { sorte };
 
