@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarto de Volta | Azulejos que mudam a parede quando giram</title>
+<meta name="description" content="Ateliê de azulejos artesanais de 15 por 15 cm. Um desenho por peça, quatro posições, e uma parede que não se repete.">
+<meta name="theme-color" content="#e4eaec">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/palco.css">
+<link rel="stylesheet" href="css/secoes.css">
+<script src="js/inicio.js"></script>
+<script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#colecao">Pular para as peças</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Quarto de Volta, voltar ao início">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3f6f5"/><path fill="#1233b5" d="M0 0H100A100 100 0 0 1 0 100Z"/><path fill="#f3f6f5" d="M62 0A62 62 0 0 1 0 62V45A45 45 0 0 0 45 0Z"/></svg>
+    <span>Quarto de Volta</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#colecao">Peças</a>
+    <a href="#montar">Monte a sua</a>
+    <a href="#forno">Como é feito</a>
+    <a href="#medidas">Medidas</a>
+  </nav>
+  <a class="botao pequeno" href="https://wa.me/5561992495005?text=Oi%2C%20Wilker!%20Quero%20um%20site%20no%20estilo%20do%20Quarto%20de%20Volta." target="_blank" rel="noopener">Quero um site assim</a>
+</header>
+
+<main>
+<div class="palco" id="inicio">
+  <div class="tela" aria-hidden="true"><canvas id="parede"></canvas></div>
+
+  <section class="abertura">
+    <div class="abertura-parede" data-parede="mare" data-colunas="7" data-linhas="8" data-arranjo="roda" aria-hidden="true"></div>
+    <div class="abertura-texto">
+      <h1>Gire a peça. A parede muda.</h1>
+      <p>Azulejo de 15 por 15 cm, esmaltado à mão. Cada peça tem um desenho só e quatro jeitos de assentar.</p>
+      <a class="botao" href="#montar">Montar a minha parede</a>
+    </div>
+  </section>
+
+  <section class="passo">
+    <div class="cartao">
+      <div class="mini" data-parede="mare" data-colunas="1" data-linhas="1" data-arranjo="fila" aria-hidden="true"></div>
+      <h2>Tudo começa com uma peça.</h2>
+      <p>Esta é a Maré: duas faixas de cobalto que saem de um canto. Sozinha, é só um azulejo bonito.</p>
+    </div>
+  </section>
+
+  <section class="passo">
+    <div class="cartao">
+      <div class="mini" data-parede="mare" data-colunas="2" data-linhas="2" data-arranjo="roda" aria-hidden="true"></div>
+      <h2>Quatro peças, um quarto de volta em cada.</h2>
+      <p>O canto vira centro e aparece uma roda. É a mesma peça, sem corte e sem pedido especial.</p>
+    </div>
+  </section>
+
+  <section class="passo">
+    <div class="cartao">
+      <div class="mini" data-parede="mare" data-colunas="4" data-linhas="4" data-arranjo="onda" aria-hidden="true"></div>
+      <h2>Dezesseis já têm ritmo.</h2>
+      <p>Só o primeiro grupo de quatro pode ser montado de 256 maneiras. Aqui o desenho deixa de ser da peça e passa a ser seu.</p>
+    </div>
+  </section>
+
+  <section class="passo ultimo">
+    <div class="cartao claro">
+      <div class="mini" data-parede="mare" data-colunas="8" data-linhas="5" data-arranjo="acaso" aria-hidden="true"></div>
+      <h2>E a parede inteira só existe na sua casa.</h2>
+      <p>Você escolhe a arrumação, ou deixa o azulejista decidir na hora. Dos dois jeitos dá certo, porque toda peça conversa com a vizinha.</p>
+    </div>
+  </section>
+</div>
+
+<section class="colecao" id="colecao">
+  <div class="cabeca">
+    <h2>Cinco peças. Escolha pelo que elas viram.</h2>
+    <p>Azulejo solto engana. Por isso mostramos cada um já assentado, do jeito que você vai ver todo dia.</p>
+  </div>
+  <div class="paineis" id="paineis"></div>
+</section>
+
+<section class="montar" id="montar">
+  <div class="cabeca">
+    <h2>A cozinha é sua. Gire à vontade.</h2>
+    <p>Toque em qualquer azulejo da parede para dar um quarto de volta nele.</p>
+  </div>
+  <div class="bancada">
+    <div class="cozinha" id="cozinha">
+      <div class="prateleira" aria-hidden="true"></div>
+      <div class="azulejos" id="azulejos" role="group" aria-label="Parede da cozinha, toque para girar"></div>
+      <div class="pia" aria-hidden="true"></div>
+    </div>
+    <form class="controles" id="controles">
+      <fieldset><legend>Peça</legend><div class="opcoes" id="op-peca"></div></fieldset>
+      <fieldset><legend>Esmalte</legend><div class="opcoes" id="op-cor"></div></fieldset>
+      <fieldset><legend>Arrumação</legend><div class="opcoes texto" id="op-arranjo"></div></fieldset>
+      <p class="resumo" id="resumo" aria-live="polite">Maré em cobalto, arrumada em roda.</p>
+    </form>
+  </div>
+</section>
+
+<section class="forno" id="forno">
+  <div class="cabeca">
+    <h2>O azul entra no forno quase preto.</h2>
+    <p>O pigmento de cobalto só vira azul quando derrete junto com o vidro do esmalte. Por isso ninguém aqui vê a cor antes de abrir a porta do forno.</p>
+  </div>
+  <ol class="etapas" id="etapas">
+    <li><div class="estado" data-estado="barro"></div><h3>Barro prensado</h3><b>temperatura ambiente</b><p>A argila é prensada em placa e seca devagar, na sombra, para não empenar.</p></li>
+    <li><div class="estado" data-estado="biscoito"></div><h3>Primeira queima</h3><b>980 °C</b><p>A placa vira biscoito: dura, porosa e pronta para beber o esmalte.</p></li>
+    <li><div class="estado" data-estado="pintura"></div><h3>Esmalte e desenho</h3><b>temperatura ambiente</b><p>Banho branco e pigmento escuro por cima. Parece fosco, parece errado. Está certo.</p></li>
+    <li><div class="estado" data-estado="fogo"></div><h3>Segunda queima</h3><b>1040 °C</b><p>O esmalte derrete, puxa o cobalto e fecha a superfície como vidro.</p></li>
+    <li><div class="estado" data-estado="pronto"></div><h3>Peça pronta</h3><b>pode lavar</b><p>Conferimos uma a uma na luz da janela. Pequena diferença de tom fica: é ela que dá vida à parede.</p></li>
+  </ol>
+</section>
+
+<section class="medidas" id="medidas">
+  <div class="conta">
+    <h2>Quantas peças cabem na sua parede?</h2>
+    <div class="regua">
+      <label for="largura">Largura <output id="v-largura" for="largura">3,0 m</output></label>
+      <input type="range" id="largura" min="0.6" max="6" step="0.1" value="3">
+      <label for="altura">Altura <output id="v-altura" for="altura">0,6 m</output></label>
+      <input type="range" id="altura" min="0.3" max="3" step="0.1" value="0.6">
+    </div>
+    <p class="total"><strong id="pecas">85</strong> <span>peças, já com 10% para corte e reserva</span></p>
+    <p class="nota" id="nota">1,8 m² com junta de 3 mm. A partir de R$ 1.615 em peças.</p>
+  </div>
+  <div class="planta" id="planta" aria-hidden="true"></div>
+</section>
+
+<section class="duvidas">
+  <h2>Antes de quebrar a parede</h2>
+  <div class="lista">
+    <details open><summary>Dá para assentar por cima do azulejo antigo?</summary><p>Dá, se o antigo estiver firme e no prumo. O azulejista bate peça por peça: som oco é sinal de que aquela precisa sair. A parede engrossa cerca de 1,5 cm, então confira tomadas e batentes.</p></details>
+    <details><summary>Serve para box e área de fogão?</summary><p>Serve. O esmalte não absorve água nem gordura. No box, o cuidado é com o rejunte, que deve ser do tipo impermeável.</p></details>
+    <details><summary>E se uma peça quebrar daqui a anos?</summary><p>Use uma da reserva. É por isso que a conta inclui 10% a mais: outra fornada nunca sai com o tom idêntico.</p></details>
+    <details><summary>Preciso entregar um desenho para o azulejista?</summary><p>Só se quiser uma arrumação exata. Nesse caso ele recebe um mapa numerado. Para a arrumação ao acaso, basta pedir que ele não pense muito.</p></details>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="fim-parede" data-parede="mare" data-cor="inverso" data-colunas="16" data-linhas="3" data-arranjo="roda" data-faixa aria-hidden="true"></div>
+  <div class="fim-texto">
+    <h2>Seu negócio também tem um movimento que é só dele.</h2>
+    <p>Este site foi desenhado em volta do giro de um azulejo. O seu pode nascer do que a sua empresa faz de diferente.</p>
+    <a class="botao" href="https://wa.me/5561992495005?text=Oi%2C%20Wilker!%20Quero%20um%20site%20no%20estilo%20do%20Quarto%20de%20Volta." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p>Modelo demonstrativo criado pela <a href="https://wilkerdigital.com.br">Wilker Digital</a>. Marca e textos inventados.</p>
+  <a href="#inicio">Voltar ao começo</a>
+</footer>
+</body>
+</html>
