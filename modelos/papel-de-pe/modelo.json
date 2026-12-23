@@ -1,0 +1,16 @@
+{
+  "nome": "Papel de Pé",
+  "ramo": "Ateliê de cartões e convites pop-up",
+  "estilo": "Papel recortado em cores chapadas, com furos e sombra",
+  "animacao": "Cartões pop-up que abrem e fecham com a rolagem e deixam a cena de pé",
+  "descricao": "Role a página e o cartão abre: ipês, baleia, cidade e fogos ficam de pé. Depois veja a dobra por dentro e monte o seu.",
+  "data": "2026-12-23",
+  "estudo": [
+    "https://www.awwwards.com/websites/paper/",
+    "https://www.awwwards.com/sites/moooi-paper-play",
+    "https://tympanus.net/codrops/hub/tag/scroll/",
+    "https://www.robertsabuda.com/",
+    "https://www.casamentos.com.br/lembrancas-de-casamento/peuart-atelie-digital--e233113",
+    "https://threejs.org/docs/#ExtrudeGeometry"
+  ]
+}

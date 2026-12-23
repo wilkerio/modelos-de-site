@@ -6,4 +6,5 @@ As marcas e os textos são inventados. Nenhum modelo é de cliente real.
 
 | Data | Modelo | Ramo | Estilo |
 |---|---|---|---|
+| 23/12/2026 | [Papel de Pé](modelos/papel-de-pe/) | Ateliê de cartões e convites pop-up | Papel recortado |
 | 23/12/2026 | [Quarto de Volta](modelos/quarto-de-volta/) | Ateliê de azulejos | Azulejo modernista brasileiro |
