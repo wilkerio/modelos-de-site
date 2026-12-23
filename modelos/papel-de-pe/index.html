@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papel de Pé | Cartões e convites pop-up feitos à mão</title>
+<meta name="description" content="Ateliê de cartões e convites pop-up. Chegam finos no envelope e, quando a pessoa abre, a cena fica de pé.">
+<meta name="theme-color" content="#f9b9c6">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/palco.css">
+<link rel="stylesheet" href="css/secoes.css">
+<script src="js/inicio.js"></script>
+<script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+<a class="pular" href="#conta">Pular a abertura</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Papel de Pé, voltar ao início"><img src="img/icone.svg" alt="" width="40" height="40"><span>Papel de Pé</span></a>
+  <nav aria-label="Principal">
+    <a href="#ocasioes">Ocasiões</a>
+    <a href="#conta">Por dentro</a>
+    <a href="#montar">Monte o seu</a>
+    <a href="#precos">Preços</a>
+  </nav>
+  <a class="botao pequeno" href="https://wa.me/5561992495005?text=Oi%2C%20Wilker!%20Quero%20um%20site%20no%20estilo%20do%20Papel%20de%20P%C3%A9." target="_blank" rel="noopener">Quero um site assim</a>
+</header>
+
+<main>
+<div class="palco" id="inicio">
+  <div class="tela" aria-hidden="true"><div class="reserva"></div><canvas id="cartao"></canvas></div>
+  <div class="passos">
+    <section class="passo abre" data-cena="ipe" data-fundo="#f9b9c6">
+      <div class="fala">
+        <h1>Abriu, a festa fica de pé.</h1>
+        <p>Cartões e convites pop-up cortados, vincados e colados à mão. Viajam finos no envelope e viram cena na mão de quem recebe.</p>
+        <a class="botao" href="#montar">Montar o meu cartão</a>
+        <label class="puxador"><span>Feche e abra o cartão</span><input type="range" id="puxar" min="0" max="100" value="100"></label>
+      </div>
+      <figure class="figura"></figure>
+    </section>
+    <section class="passo" id="ocasioes" data-cena="baleia" data-fundo="#ffd23f">
+      <div class="fala">
+        <h2>A baleia só aparece quando abre.</h2>
+        <p>No convite de aniversário, a criança puxa a capa e o mar levanta. Depois da festa, ele continua aberto na estante do quarto.</p>
+        <p class="nota">Aniversário, chá de bebê, batizado</p>
+      </div>
+      <figure class="figura"></figure>
+    </section>
+    <section class="passo" data-cena="cidade" data-fundo="#86dccb">
+      <div class="fala">
+        <h2>Sua loja em pé na mesa do cliente.</h2>
+        <p>Mande uma foto da fachada. A gente recorta a porta, o toldo e a rua em volta. O convite de inauguração vira miniatura do lugar.</p>
+        <p class="nota">Inauguração, lançamento, brinde</p>
+      </div>
+      <figure class="figura"></figure>
+    </section>
+    <section class="passo" data-cena="fogos" data-fundo="#2b1a52" data-claro>
+      <div class="fala">
+        <h2>Ano novo com fogos que não apagam.</h2>
+        <p>O cartão de fim de ano da empresa, com a cidade de vocês embaixo dos fogos e a mensagem escrita na capa.</p>
+        <p class="nota">Fim de ano, aniversário da empresa</p>
+      </div>
+      <figure class="figura"></figure>
+    </section>
+    <section class="passo" data-cena="ipe" data-lado data-fundo="#cfe9dd">
+      <div class="fala">
+        <h2>De lado, o segredo aparece.</h2>
+        <p>São cinco camadas em pé, todas paralelas à capa e presas nela por tiras. A capa desce, elas deitam juntas. A capa sobe, elas levantam juntas.</p>
+        <p class="nota">Sem mola, sem arame, sem elástico</p>
+      </div>
+      <figure class="figura"></figure>
+    </section>
+  </div>
+</div>
+
+<section class="folha conta" id="conta">
+  <div class="miolo dois">
+    <div>
+      <h2>A conta que decide se o cartão fecha.</h2>
+      <p>Some a distância da peça até a dobra com a altura dela. Passou de 15 cm, a ponta escapa para fora quando o cartão fecha. Mexa e veja.</p>
+      <div class="controles">
+        <label><span>Distância da dobra <output id="v-d"></output></span><input type="range" id="r-d" min="1" max="12" step="0.5" value="5"></label>
+        <label><span>Altura da peça <output id="v-h"></output></span><input type="range" id="r-h" min="1" max="13" step="0.5" value="8"></label>
+      </div>
+      <button class="botao" type="button" id="fecha">Fechar o cartão</button>
+    </div>
+    <div class="esquadro">
+      <svg id="lateral" viewBox="-20 -180 220 212" role="img" aria-label="Cartão visto de lado, com uma peça em pé"></svg>
+      <p class="veredito" id="veredito" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="molde" id="molde">
+  <div class="mesa">
+    <div class="mesa-texto">
+      <h2>Tudo sai de uma folha deitada.</h2>
+      <p>Este é o molde dos ipês, o mesmo cartão da abertura. A lâmina corta contorno e furos. A linha tracejada não é corte: é vinco, onde o papel dobra.</p>
+    </div>
+    <div class="base-corte"><svg id="folha-molde" role="img" aria-label="Molde plano com as peças do cartão dos ipês"></svg></div>
+  </div>
+</section>
+
+<section class="folha montar" id="montar">
+  <div class="miolo dois">
+    <div class="previa" id="previa"></div>
+    <form class="pedido" id="pedido">
+      <h2>Monte o seu.</h2>
+      <fieldset class="cenas"><legend>Cena</legend></fieldset>
+      <fieldset class="papeis" data-parte="fundo"><legend>Papel do fundo</legend></fieldset>
+      <fieldset class="papeis" data-parte="destaque"><legend>Papel do destaque</legend></fieldset>
+      <label class="frase"><span>Frase da faixa, até 24 letras</span><input type="text" id="frase" maxlength="24" autocomplete="off" value="Vem com a gente"></label>
+      <a class="botao" id="pedir" href="https://wa.me/5561992495005?text=Oi%2C%20Wilker!%20Quero%20um%20site%20no%20estilo%20do%20Papel%20de%20P%C3%A9." target="_blank" rel="noopener">Quero um site com este pedido</a>
+      <p class="miudo">O botão abre o WhatsApp da Wilker Digital, que criou este modelo.</p>
+    </form>
+  </div>
+</section>
+
+<section class="folha precos" id="precos">
+  <div class="miolo">
+    <h2>Quanto custa, quanto demora.</h2>
+    <div class="tabela">
+      <table>
+        <thead><tr><th scope="col">Quantidade</th><th scope="col">Cada cartão</th><th scope="col">Total</th><th scope="col">Pronto em</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">30</th><td>R$ 38</td><td>R$ 1.140</td><td>12 dias úteis</td></tr>
+          <tr><th scope="row">60</th><td>R$ 31</td><td>R$ 1.860</td><td>15 dias úteis</td></tr>
+          <tr><th scope="row">120</th><td>R$ 26</td><td>R$ 3.120</td><td>20 dias úteis</td></tr>
+          <tr><th scope="row">300</th><td>R$ 19</td><td>R$ 5.700</td><td>30 dias úteis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="miudo">Valores de exemplo, para uma das quatro cenas prontas, com capa, frase e envelope. O prazo conta depois que você aprova a prova de papel.</p>
+    <dl class="medidas">
+      <div><dt>21 x 15 cm</dt><dd>fechado, com 4 mm de espessura</dd></div>
+      <div><dt>180 a 240 g</dt><dd>papel colorido na massa: o corte não mostra miolo branco</dd></div>
+      <div><dt>1 prova</dt><dd>montada em papel, para você abrir e fechar antes de aprovar</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="folha duvidas" id="duvidas">
+  <div class="miolo dois">
+    <h2>Antes de fechar.</h2>
+    <div>
+      <details open><summary>Dá para fazer uma cena só minha?</summary><p>Dá. A cena sob medida leva mais dez dias úteis para desenho e prova. Fachada, bicho de estimação, igreja e noivos são os pedidos que mais combinam com recorte.</p></details>
+      <details><summary>Cabe em envelope comum?</summary><p>O cartão já vai com envelope próprio, um pouco mais fundo. Se for mandar pelo correio, peça a caixa fina: a pressão de outras cartas pode marcar as dobras.</p></details>
+      <details><summary>Quantas vezes ele abre sem estragar?</summary><p>O vinco é feito antes da dobra, com espátula, para a fibra do papel não quebrar. O que gasta o cartão é umidade e puxar a peça em vez da capa.</p></details>
+      <details><summary>Posso escrever à mão?</summary><p>Pode. A capa por dentro da faixa fica livre, e caneta de tinta seca não borra no papel que usamos.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fim">
+  <div class="miolo">
+    <h2>Quer um site que se abre assim?</h2>
+    <a class="botao" href="https://wa.me/5561992495005?text=Oi%2C%20Wilker!%20Quero%20um%20site%20no%20estilo%20do%20Papel%20de%20P%C3%A9." target="_blank" rel="noopener">Falar com a Wilker Digital</a>
+    <p class="aviso">Modelo demonstrativo criado pela <a href="https://wilkerdigital.com.br">Wilker Digital</a>. Marca e textos inventados.</p>
+  </div>
+  <div class="rodape-cena" aria-hidden="true"></div>
+</footer>
+</body>
+</html>
