@@ -56,12 +56,15 @@
 @media (min-width: 861px) and (max-width: 1100px) { .etapas { gap: 0 14px; } .etapas p { font-size: .98rem; } }
 @media (max-width: 860px) {
   .etapas { display: block; margin-top: 44px; }
-  .etapas li:not(.curva-item) { display: grid; grid-template-columns: 104px 1fr; gap: 0 20px; padding: 0 0 38px; align-content: start; }
+  .etapas li:not(.curva-item) { display: grid; grid-template-columns: 104px 1fr; gap: 0 20px; padding: 0 0 28px; align-content: start; }
   .estado { width: 104px; grid-row: span 4; }
   .etapas h3 { margin-top: 0; font-size: 1.2rem; }
   .etapas b { margin: 5px 0; }
   .curva { clip-path: inset(0 -9px var(--resta, 0%) -9px); }
-  .medidas, .duvidas { grid-template-columns: 1fr; }
+  .etapas li:nth-last-child(2) { padding-bottom: 0; }
+  .medidas, .duvidas { grid-template-columns: 1fr; padding-block: 60px; gap: 28px; }
+  .regua { margin-top: 26px; }
+  .fim-texto { padding-block: 48px 60px; }
   .duvidas h2 { max-width: none; }
   .fim-parede .pd { width: 200%; }
   .fim-texto { grid-template-columns: 1fr; }

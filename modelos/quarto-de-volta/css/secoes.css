@@ -18,8 +18,8 @@
 
 @media (max-width: 860px) {
   .paineis { flex-direction: column; height: auto; min-height: 0; margin-top: 36px; }
-  .painel { flex: none; height: 118px; transition: height .6s cubic-bezier(.3, .9, .3, 1); }
-  .painel.aberto { height: 400px; }
+  .painel { flex: none; height: 92px; transition: height .6s cubic-bezier(.3, .9, .3, 1); }
+  .painel.aberto { height: 370px; }
   .painel-parede .pd { width: 210%; height: auto; }
   .placa { padding: 13px 16px; }
 }
@@ -57,6 +57,7 @@
 
 @media (max-width: 1100px) and (min-width: 861px) { .bancada { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); } }
 @media (max-width: 860px) {
+  .colecao, .montar, .forno { padding: 60px 0; }
   .bancada { display: block; padding: 0; margin-top: 32px; }
   .prateleira { padding-top: 22px; margin-bottom: 18px; }
   .prateleira svg { height: 84px; }
