@@ -42,3 +42,5 @@ a{color:inherit}
   .dois{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(max-width:900px){.marca{white-space:nowrap}.topo .botao{font-size:14px;padding:11px 24px 12px 14px;white-space:nowrap}}
+@media(max-width:375px){.marca img{display:none}}

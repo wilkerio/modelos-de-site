@@ -84,3 +84,11 @@ details p{padding:0 44px 22px 0}
   thead th{font-size:14px}
   tbody td{font-size:16px}
 }
+@media(max-width:900px){
+  .previa{position:sticky;top:60px;z-index:2;background:var(--papel);padding:6px 9% 14px;margin:0 calc(var(--borda)*-1)}
+  .papeis label{width:calc((100% - 56px)/8);max-width:46px;height:48px}
+  .papeis label:last-child{margin-right:0}
+  .esquadro text{font-size:9.6px}
+  .base-corte{width:fit-content;margin:auto}
+  .base-corte svg{width:auto;height:54vh;height:54svh;max-height:none;max-width:100%}
+}
