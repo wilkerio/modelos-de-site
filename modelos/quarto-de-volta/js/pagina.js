@@ -1,4 +1,6 @@
 import { parede } from "./pecas.js";
+import { colecao } from "./colecao.js";
+import { cozinha } from "./cozinha.js";
 
 for (const el of document.querySelectorAll("[data-parede]")) {
   const d = el.dataset;
@@ -19,5 +21,5 @@ if (document.documentElement.classList.contains("vivo")) {
   import("./parede.js").then((m) => m.ligar()).catch((e) => { console.warn("Sem 3D:", e.message); document.documentElement.classList.remove("vivo"); });
 }
 
-import { colecao } from "./colecao.js";
-colecao(document.getElementById("paineis"), () => {});
+const vestirCozinha = cozinha({ aoMudar: () => {} });
+colecao(document.getElementById("paineis"), vestirCozinha);

@@ -23,3 +23,46 @@
   .painel-parede .pd { width: 210%; height: auto; }
   .placa { padding: 13px 16px; }
 }
+
+/* ---------- a cozinha: a pessoa gira cada azulejo ---------- */
+.montar { background: var(--reboco); }
+.bancada { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 0 clamp(28px, 4vw, 64px); margin-top: 52px; padding-right: var(--margem); align-items: center; }
+.cozinha { background: #bcd4ec; overflow: hidden; }
+.prateleira { padding-top: 34px; margin-bottom: 26px; }
+.prateleira svg, .pia svg { width: 100%; height: auto; }
+.azulejos { display: grid; grid-template-columns: repeat(var(--colunas, 8), 1fr); gap: 3px; background: #d5dadb; padding: 3px 0; }
+.azulejo { all: unset; display: block; aspect-ratio: 1; cursor: pointer; position: relative; overflow: hidden; touch-action: manipulation; }
+.azulejo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, #ffffff4d, #fff0 38%); box-shadow: inset 0 1px 0 #ffffff80, inset 0 -2px 0 #0b1a5c26; pointer-events: none; }
+.azulejo svg { width: 100%; height: 100%; }
+.azulejo:hover::after { background: #ffffff3d; }
+.azulejo:focus-visible { outline: 4px solid var(--ipe); outline-offset: -4px; z-index: 2; }
+.giro { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--k, 0) * 90deg)); transition: transform .5s cubic-bezier(.4, -.2, .3, 1.35) var(--d, 0ms); }
+.pia { margin-top: -16%; position: relative; pointer-events: none; }
+
+.controles fieldset { border: 0; padding: 0; margin-bottom: 30px; min-width: 0; }
+.controles legend { padding: 0 0 12px; font-weight: 700; }
+.opcoes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; }
+.opcao { position: relative; cursor: pointer; text-align: center; font-size: .86rem; line-height: 1.2; }
+.opcao input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.opcao svg { width: 100%; height: auto; margin-bottom: 7px; transition: transform .3s cubic-bezier(.4, 1.5, .5, 1); }
+.opcao:hover svg { transform: rotate(8deg); }
+.opcao :checked + svg { box-shadow: 0 0 0 3px var(--reboco), 0 0 0 6px var(--tinta); }
+.opcao :checked ~ span { font-weight: 700; }
+.opcao :focus-visible + svg { outline: 3px solid var(--ipe); outline-offset: 7px; }
+.opcoes.texto { display: flex; flex-wrap: wrap; gap: 8px; }
+.texto .opcao span { display: block; padding: 13px 15px; background: var(--porcelana); font-size: .98rem; }
+.texto :checked + span { background: var(--tinta); color: #fff; }
+.texto :focus-visible + span { outline: 3px solid var(--ipe); outline-offset: 2px; }
+.resumo { font-size: 1.15rem; line-height: 1.4; min-height: 4.2em; padding-top: 20px; border-top: 3px solid var(--tinta); }
+
+@media (max-width: 1100px) and (min-width: 861px) { .bancada { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); } }
+@media (max-width: 860px) {
+  .bancada { display: block; padding: 0; margin-top: 32px; }
+  .prateleira { padding-top: 22px; margin-bottom: 18px; }
+  .prateleira svg { height: 84px; }
+  .pia svg { height: 160px; }
+  .pia { margin-top: -88px; }
+  .controles { padding: 32px var(--margem) 0; }
+  .controles fieldset { margin-bottom: 26px; }
+  .resumo { min-height: 0; }
+}
