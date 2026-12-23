@@ -82,7 +82,7 @@ export function ligar() {
   let folego = 0, sujo = true, W = 1, H = 1, alto = 1, estreito = false, quadros = [];
   function medir() {
     W = tela.clientWidth; H = tela.clientHeight; alto = innerHeight; estreito = W <= 860;
-    sujo = true; render.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5) * [1, .75, .55][folego]); render.setSize(W, H, false);
+    sujo = true; render.setPixelRatio(Math.max(.8, Math.min(devicePixelRatio || 1, 1.5) * [1, .75, .55][folego])); render.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix();
     // cada quadro: ponto da parede (x,y), tamanho da peça em px e onde esse ponto cai na tela
     const P = Math.max(W / 8.6, H / 6), baixo = document.querySelector(".abertura .botao").getBoundingClientRect().bottom + scrollY;
@@ -181,7 +181,7 @@ export function ligar() {
       if (s < 1.1) chega *= lim((t - tempoIni - .1 - (a.c + 2) * .07 - (a.r + 3) * .05 - a.s * .25) / .6);
       if (chega <= 0 || cai >= 1) { a.malha.setMatrixAt(a.i, nada); continue; }
       const e = 1 - Math.pow(1 - chega, 3), voo = 1 - e;
-      o.position.set(a.c, -a.r - 11 * cai * cai + voo * -.6, voo * 5 + sobe * .42 + Math.sin(cai * Math.PI * .5) * 1.6);
+      o.position.set(a.c + (s > 1.1 && !estreito ? voo * 1.6 : 0), -a.r - 11 * cai * cai + voo * -.6, voo * 3.4 + sobe * .42 + Math.sin(cai * Math.PI * .5) * 1.6);
       o.rotation.set(a.tx * (1 - sobe) + sobe * .16 + voo * -.9 + cai * (.5 + a.s2), a.ty + voo * (a.s - .5) * 1.6 + cai * (a.s - .5) * 1.8, -k * QUARTO + voo * (a.s2 - .5) * 1.4 + cai * (a.s2 - .5));
       o.scale.setScalar(Math.min(1, chega * 4));
       o.updateMatrix(); a.malha.setMatrixAt(a.i, o.matrix);
