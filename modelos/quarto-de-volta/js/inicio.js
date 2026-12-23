@@ -2,5 +2,5 @@
 (function () {
   var raiz = document.documentElement;
   raiz.classList.add("js");
-  // o palco 3D entra na próxima etapa
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("vivo");
 })();

@@ -4,7 +4,8 @@
 .abertura-parede { position: absolute; inset: 0 0 0 auto; width: 46vw; overflow: hidden; }
 .abertura-parede .pd { width: auto; height: 100%; }
 .abertura-texto { position: relative; width: 50vw; padding: 90px 0 40px var(--margem); }
-h1 { font-size: clamp(2.9rem, 6.1vw, 7.2rem); font-weight: 900; line-height: .93; letter-spacing: -.035em; color: var(--cobalto); max-width: 8ch; text-wrap: wrap; }
+h1 { font-size: clamp(2.9rem, 6.7vw, 8rem); font-weight: 900; line-height: .93; letter-spacing: -.035em; color: var(--cobalto); max-width: 6.6em; text-wrap: wrap; }
+h1 span { display: block; }
 .abertura p { margin: 26px 0 30px; font-size: 1.2rem; line-height: 1.45; max-width: 34ch; }
 .passo { padding: 8vh var(--margem); }
 .cartao { display: grid; grid-template-columns: 220px 1fr; gap: 10px 48px; align-items: center; }

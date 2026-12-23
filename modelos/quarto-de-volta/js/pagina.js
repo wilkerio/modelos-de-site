@@ -10,9 +10,11 @@ const topo = document.querySelector(".topo");
 let antes = 0;
 addEventListener("scroll", () => {
   const y = scrollY;
-  topo.classList.toggle("solido", y > innerHeight * .6);
-  topo.classList.toggle("some", y > antes + 2 && y > innerHeight * .6);
-  if (y < antes - 2 || y < 80) topo.classList.remove("some");
+  topo.classList.toggle("solido", y > 60);
+  topo.classList.toggle("some", (y > antes + 2 || (y >= antes - 2 && topo.classList.contains("some"))) && y > 60);
   antes = y;
 }, { passive: true });
 
+if (document.documentElement.classList.contains("vivo")) {
+  import("./parede.js").then((m) => m.ligar()).catch((e) => { console.warn("Sem 3D:", e.message); document.documentElement.classList.remove("vivo"); });
+}
