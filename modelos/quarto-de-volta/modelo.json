@@ -1,0 +1,16 @@
+{
+  "nome": "Quarto de Volta",
+  "ramo": "Ateliê de azulejos",
+  "estilo": "Azulejo modernista brasileiro, cobalto sobre porcelana",
+  "animacao": "Parede 3D em que cada azulejo gira um quarto de volta e muda o desenho",
+  "descricao": "Uma parede de azulejos que se redesenha sozinha, se desfaz até sobrar uma peça e deixa você montar a sua na cozinha.",
+  "data": "2026-12-23",
+  "estudo": [
+    "https://www.awwwards.com/websites/scrolling/",
+    "https://tympanus.net/codrops/2024/10/16/staggered-3d-grid-animations-with-scroll-triggered-effects/",
+    "https://tympanus.net/codrops/2026/04/01/animating-160000-cubes-in-three-js-to-visualize-dithering/",
+    "https://threejs.org/examples/webgl_materials_physical_clearcoat.html",
+    "https://www.alexandremancini.com/",
+    "https://larpontual.com.br/portal/paginacao-de-piso"
+  ]
+}
