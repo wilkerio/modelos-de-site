@@ -1,0 +1,41 @@
+/* Sem 3D: abertura com parede desenhada e passos em grade. */
+.tela { display: none; }
+.abertura { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: clip; }
+.abertura-parede { position: absolute; inset: 0 0 0 auto; width: 46vw; overflow: hidden; }
+.abertura-parede .pd { width: auto; height: 100%; }
+.abertura-texto { position: relative; width: 50vw; padding: 90px 0 40px var(--margem); }
+h1 { font-size: clamp(2.9rem, 6.1vw, 7.2rem); font-weight: 900; line-height: .93; letter-spacing: -.035em; color: var(--cobalto); max-width: 8ch; text-wrap: wrap; }
+.abertura p { margin: 26px 0 30px; font-size: 1.2rem; line-height: 1.45; max-width: 34ch; }
+.passo { padding: 8vh var(--margem); }
+.cartao { display: grid; grid-template-columns: 220px 1fr; gap: 10px 48px; align-items: center; }
+.cartao .mini { grid-row: 1 / 3; }
+.cartao h2 { align-self: end; max-width: 16ch; }
+.cartao p { align-self: start; font-size: 1.12rem; }
+
+/* Com 3D: a tela fica presa e os cartões passam por cima. */
+.vivo .palco { position: relative; }
+.vivo .tela { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; }
+.vivo #parede { display: block; width: 100%; height: 100%; }
+.vivo .abertura-parede, .vivo .mini { display: none; }
+.vivo .abertura, .vivo .passo { pointer-events: none; }
+.vivo .abertura a, .vivo .cartao { pointer-events: auto; }
+.vivo .passo { position: relative; height: 95vh; padding-block: 0; display: flex; align-items: center; }
+.vivo .cartao { display: block; width: 42vw; }
+.vivo .cartao p { margin-top: 22px; max-width: 38ch; }
+.vivo .ultimo { height: 110vh; }
+.vivo .cartao.claro { background: var(--porcelana); width: min(660px, 60vw); padding: clamp(28px, 4vw, 56px); box-shadow: 0 30px 60px -20px #0b1a5c80; }
+
+@media (max-width: 860px) {
+  .abertura { align-items: flex-start; }
+  .abertura-texto { width: 100%; padding: 92px var(--margem) 0; }
+  h1 { font-size: clamp(2.7rem, 13.4vw, 5rem); }
+  .abertura p { margin: 16px 0 20px; font-size: 1.06rem; }
+  .abertura-parede { inset: auto 0 0; width: 100%; height: 40vh; }
+  .abertura-parede .pd { width: 100%; height: auto; }
+  .cartao { grid-template-columns: 1fr; gap: 14px; }
+  .cartao .mini { grid-row: auto; width: 180px; }
+  .vivo .passo { align-items: flex-end; padding: 0 16px 6vh; }
+  .vivo .cartao, .vivo .cartao.claro { width: 100%; background: var(--porcelana); padding: 24px 22px 26px; box-shadow: 0 18px 40px -16px #0b1a5c66; }
+  .vivo .cartao p { margin-top: 12px; font-size: 1.04rem; }
+  .cartao h2 { font-size: clamp(1.7rem, 7.6vw, 2.6rem); }
+}
