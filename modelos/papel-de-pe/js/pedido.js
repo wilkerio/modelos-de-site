@@ -1,6 +1,7 @@
 // Pedido: a pessoa troca cena, papel e frase e vê o cartão mudar.
 import { cenas, cenaDe } from "./cenas.js";
 import { desenhaPlano } from "./plano.js";
+import { ergue } from "./detalhes.js";
 const papeis = [["Verde mata", "#0d5247"], ["Azul fundo", "#152a63"], ["Roxo", "#3a1d6e"], ["Vermelho", "#d92f2b"], ["Gema", "#ffc21c"], ["Coral", "#ff7d54"], ["Rosa", "#ff8fab"], ["Creme", "#fff4df"]];
 const destaque = { ipe: "b", baleia: "b", cidade: "b", fogos: "detalhe" };
 export function pedido(vivo) {
@@ -18,7 +19,7 @@ export function pedido(vivo) {
     const c = cenaDe(escolha.cena), cores = { ...c.cores };
     if (escolha.fundo) cores.fundo = escolha.fundo; if (escolha.destaque) cores[destaque[c.id]] = escolha.destaque;
     previa.innerHTML = desenhaPlano(c, { cores, id: "previa", faixa: " " }); escreve();
-    if (pula && vivo) previa.querySelectorAll(".cam>g").forEach((g, i) => g.animate([{ transform: "scaleY(.02)" }, { transform: "scaleY(1.06)", offset: 0.7 }, { transform: "none" }], { duration: 520, delay: i * 70, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }));
+    if (pula && vivo) ergue(previa);
   }
   form.addEventListener("change", (e) => { const { name, value } = e.target; if (!(name in escolha)) return; escolha[name] = value; if (name === "cena") { escolha.fundo = escolha.destaque = null; form.querySelectorAll(".papeis input").forEach((i) => { i.checked = false; }); } desenha(name === "cena"); });
   form.addEventListener("submit", (e) => e.preventDefault()); frase.addEventListener("input", escreve); desenha(false);

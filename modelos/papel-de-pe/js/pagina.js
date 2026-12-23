@@ -3,7 +3,7 @@ import { desenhaPlano } from "./plano.js";
 import { conta } from "./conta.js";
 import { molde } from "./molde.js";
 import { pedido } from "./pedido.js";
-import { levanta, rodape } from "./detalhes.js";
+import { levanta, rodape, semCena } from "./detalhes.js";
 
 const raiz = document.documentElement, passos = [...document.querySelectorAll(".passo")];
 passos.forEach((p, i) => {
@@ -31,6 +31,6 @@ addEventListener("scroll", aoRolar, { passive: true }); addEventListener("resize
 conta(vivo()); molde(vivo()); pedido(vivo()); rodape();
 if (vivo()) {
   levanta(document.querySelectorAll("h1,h2"));
-  const semPalco = () => { raiz.classList.remove("vivo", "pronto"); cor = ""; pinta(); };
+  let caiu = false; const semPalco = () => { if (caiu) return; caiu = true; raiz.classList.remove("vivo", "pronto"); cor = ""; pinta(); semCena(document.querySelectorAll(".figura")); };
   import("./palco.js").then((m) => m.ligar({ aoFalhar: semPalco, aoPronto: () => raiz.classList.add("pronto") })).catch(semPalco);
 }
