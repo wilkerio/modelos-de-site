@@ -52,3 +52,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:32px;border:0;border-radiu
   .vivo .puxador{display:none}
   .vivo .reserva{bottom:4%}.vivo .reserva svg{max-height:36svh}
 }
+/* o texto segue a cor do papel que está atrás dele naquele momento */
+.vivo .passo{color:var(--tinta);transition:color .5s}
+.vivo.claro .passo{color:var(--creme)}

@@ -29,7 +29,7 @@ a{color:inherit}
 .botao.pequeno{font-size:16px;padding:11px 28px 12px 18px}
 .botao.pequeno:hover{padding-right:34px}
 
-.folha{position:relative;padding:clamp(80px,9vw,140px) var(--borda) clamp(90px,10vw,160px);background:var(--papel);color:var(--tinta);filter:drop-shadow(0 -7px 9px rgb(42 20 51/.26))}
+.folha{position:relative;padding:clamp(80px,9vw,140px) var(--borda) clamp(90px,10vw,160px);background:var(--papel);color:var(--tinta);box-shadow:0 -7px 12px rgb(42 20 51/.24)}
 .miolo{max-width:1296px;margin:auto}
 .dois{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:center}
 .folha h2+p,.folha h2+.tabela{margin-top:26px}
