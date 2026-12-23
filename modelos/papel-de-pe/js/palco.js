@@ -107,14 +107,14 @@ export async function ligar({ aoFalhar, aoPronto }) {
   }
   function camera(ab, lado, t) {
     const cel = pequeno.matches, f = cam.fov * grau;
-    const fw = cel ? 0.94 : 0.54, fh = cel ? 0.5 : 0.8;
+    const fw = cel ? 0.94 : 0.54, baixo = cel && H < 700, fh = baixo ? 0.36 : cel ? 0.5 : 0.8;
     const d = Math.max((lado ? 5.0 : 5.1) / (2 * Math.tan(f / 2) * cam.aspect * fw), 4.35 / (2 * Math.tan(f / 2) * fh));
     const vai = visivelHero ? Math.sin(t * 0.0005) * 0.1 : 0;
     const azA = (lado ? -1.13 : cel ? -0.2 : -0.3) + vai + pxS * 0.16, elA = (lado ? 0.24 : 0.36) + (1 - ab) * 0.5 - pyS * 0.07;
     az += (azA - az) * suave; el += (elA - el) * suave;
     const y = 0.35 + ab * 0.85, D = d + 1.2;
     cam.position.set(Math.sin(az) * Math.cos(el) * D, y + Math.sin(el) * D, 1.2 + Math.cos(az) * Math.cos(el) * D); cam.lookAt(0, y, 1.2);
-    const cx = cel ? 0.5 : 0.715, cy = cel ? 0.69 : 0.53; cam.setViewOffset(W, H, (0.5 - cx) * W, (0.5 - cy) * H, W, H);
+    const cx = cel ? 0.5 : 0.715, cy = baixo ? 0.76 : cel ? 0.69 : 0.53; cam.setViewOffset(W, H, (0.5 - cx) * W, (0.5 - cy) * H, W, H);
     return Math.abs(azA - az) + Math.abs(elA - el);
   }
   let suave = 1, visivelHero = true;
@@ -142,7 +142,7 @@ export async function ligar({ aoFalhar, aoPronto }) {
     });
     pxS += (px - pxS) * suave; pyS += (py - pyS) * suave;
     resto += camera(preso(principal.ab), principal.lado, t) + Math.abs(px - pxS) + Math.abs(py - pyS);
-    mesa.material.opacity += ((principal.lado ? 0.09 : 0.27) - mesa.material.opacity) * suave;
+    mesa.material.opacity += ((principal.lado ? 0.07 : 0.27) - mesa.material.opacity) * suave;
     cam.updateProjectionMatrix(); mexe = resto > 0.004 ? 1 : 0;
     const t0 = performance.now(); render.render(mundo, cam);
     if (primeira) { primeira = false; aoPronto(); }

@@ -8,8 +8,8 @@ h2{font-size:clamp(46px,5.4vw,92px)}
 p{max-width:34em}
 a{color:inherit}
 .pula{display:inline-block;transform-origin:50% 88%}
-.pular{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;padding:12px 18px;z-index:30}
-.pular:focus{left:12px;top:12px}
+.pular{position:absolute;left:12px;top:-90px;background:var(--tinta);color:#fff;padding:12px 18px;z-index:30}
+.pular:focus{top:12px}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 .claro :focus-visible,.fim :focus-visible,.molde :focus-visible{outline-color:var(--gema)}
 

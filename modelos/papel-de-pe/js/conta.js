@@ -16,7 +16,7 @@ export function conta(vivo) {
     q(".pc").setAttribute("d", `M${L(d, 0)}L${L(d + dentro * s, dentro * c)}`);
     q(".so").setAttribute("d", fora > 0.1 ? `M${L(d + dentro * s, dentro * c)}L${L(d + h * s, h * c)}` : "");
     q(".cd").setAttribute("d", `M0 11V17M${d} 11V17M0 14H${d}`); q(".td").setAttribute("x", d / 2 < 16 ? 16 : d / 2); q(".td").textContent = cm(+rd.value);
-    q(".th").setAttribute("x", (d + h * s / 2 + 8).toFixed(1)); q(".th").setAttribute("y", (-h * c / 2 - (1 - c) * 8).toFixed(1)); q(".th").textContent = cm(+rh.value);
+    q(".th").setAttribute("x", (d + h * s / 2 + 8 + s * (h / 2 - 28)).toFixed(1)); q(".th").setAttribute("y", (-h * c * (1 + s) / 2 - s * 9).toFixed(1)); q(".th").textContent = cm(+rh.value);
   }
   function texto() {
     document.getElementById("v-d").textContent = cm(+rd.value); document.getElementById("v-h").textContent = cm(+rh.value);
