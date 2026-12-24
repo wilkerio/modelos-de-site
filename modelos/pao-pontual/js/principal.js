@@ -96,9 +96,11 @@ function bilhete() {
   $(".barras").replaceChildren(...Array.from({ length: 46 }, () => { const i = document.createElement("i"); x = (x * 1103515245 + 12345) >>> 0; i.style.flex = `${1 + ((x >>> 16) % 4)} 0 0`; i.style.marginRight = `${2 + ((x >>> 20) % 3)}px`; return i; }));
   quadroJanela();
 }
-$(".opcoes").addEventListener("change", () => { horas(); bilhete(); }); $("#horas").addEventListener("change", bilhete);
-$("#menos").addEventListener("click", () => { qtd = Math.max(1, qtd - 1); bilhete(); }); $("#soma").addEventListener("click", () => { qtd = Math.min(40, qtd + 1); bilhete(); });
-for (const b of $$("[data-reserva]")) b.addEventListener("click", () => { $(`input[name=pao][value=${b.dataset.pao}]`).checked = true; horas(b.dataset.reserva); bilhete(); $("#bilhete").scrollIntoView(); });
+// a cada escolha a impressora solta um canhoto novo
+function imprime() { bilhete(); if (!CALMO) $(".canhoto").animate([{ transform: "translateY(-46%)" }, { transform: "translateY(-30%)", offset: 0.25 }, { transform: "translateY(-14%)", offset: 0.6 }, { transform: "none" }], { duration: 420, easing: "steps(9)" }); }
+$(".opcoes").addEventListener("change", () => { horas(); imprime(); }); $("#horas").addEventListener("change", imprime);
+$("#menos").addEventListener("click", () => { qtd = Math.max(1, qtd - 1); imprime(); }); $("#soma").addEventListener("click", () => { qtd = Math.min(40, qtd + 1); imprime(); });
+for (const b of $$("[data-reserva]")) b.addEventListener("click", () => { $(`input[name=pao][value=${b.dataset.pao}]`).checked = true; horas(b.dataset.reserva); imprime(); $("#bilhete").scrollIntoView(); $("input[name=hora]:checked").focus({ preventScroll: true }); });
 
 /* ---------- fim: o pão levanta voo ---------- */
 const fim = new Parede($("#parede-fim"), { calmo: CALMO }); let tFim = 0;
