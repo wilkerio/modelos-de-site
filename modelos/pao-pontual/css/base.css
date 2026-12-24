@@ -1,0 +1,60 @@
+/* Placa de aeroporto: amarelo chapado, preto e letra de estrada. A medida de tudo é a palheta. */
+:root{--placa:#ffc600;--preto:#1e1c1a;--fundo:#0b0a09;--branco:#fbf9f4;--piso:#dfe2df;--casca:#9c4d15;--cw:calc(100vw / 72);--ch:calc(100vw / 72 * 1.3);--topo:60px;--lado:clamp(18px,4.5vw,72px);
+--letra:Overpass,"Trebuchet MS",Arial,sans-serif;--mono:"Overpass Mono",Consolas,monospace}
+@media (max-width:1099px){:root{--cw:calc(100vw / 52);--ch:calc(100vw / 52 * 1.3)}}
+@media (max-width:640px){:root{--cw:calc(100vw / 32);--ch:calc(100vw / 32 * 1.3);--topo:54px}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topo);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.55 var(--letra);color:var(--preto);background:var(--placa);overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,5.2rem)}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--placa);outline-offset:3px;box-shadow:0 0 0 3px var(--preto)}
+.sprite{position:absolute}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1em;height:1em;fill:currentColor;flex:none}
+.pula{position:absolute;left:8px;top:-80px;z-index:60;background:var(--preto);color:#fff;padding:12px 18px}
+.pula:focus{top:8px}
+
+.topo{position:fixed;inset:0 0 auto;z-index:50;height:var(--topo);display:flex;align-items:center;justify-content:space-between;padding:0 var(--lado);background:var(--placa);border-bottom:4px solid var(--preto)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-decoration:none}
+.marca .ic{width:48px;height:32px;padding:4px 6px;background:var(--preto);fill:var(--placa);border-radius:3px}
+.topo nav{display:flex;gap:clamp(14px,2.2vw,34px);font-weight:800;font-size:1rem}
+.topo nav a,.menu a{text-decoration:none;padding:10px 0}
+.topo nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.menu{display:none;font-weight:800}
+.menu summary{list-style:none;cursor:pointer;padding:10px 14px;background:var(--preto);color:var(--placa);border-radius:3px}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;inset:100% 0 auto;display:grid;background:var(--preto);color:var(--branco);padding:8px var(--lado) 18px}
+.menu div a{font-size:1.5rem;padding:12px 0;border-bottom:1px solid #45413c}
+@media (max-width:860px){.topo nav{display:none}.menu{display:block}}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--placa);color:var(--preto);font-weight:900;font-size:1.15rem;line-height:1.15;text-decoration:none;padding:17px 22px 14px;border-radius:3px}
+.botao .ic{transition:transform .2s}
+.botao:hover .ic{transform:translateX(5px)}
+
+/* letra em palheta */
+.palhetas{display:inline-flex}
+.pl{position:relative;display:inline-block;width:var(--pw,1.1ch);height:var(--ph,1.5em);line-height:calc(var(--ph,1.5em) * 1.1);text-align:center;background:linear-gradient(#262320 0 50%,#1b1917 50%);color:var(--branco);border-radius:.08em;box-shadow:inset 0 0 0 1px var(--fundo);perspective:6em;font-style:normal;letter-spacing:0;white-space:pre}
+.pl::after{content:"";position:absolute;inset:calc(50% - .5px) 0 auto;height:max(1px,.025em);background:var(--fundo);z-index:4}
+.pl i{position:absolute;inset:0;font-style:normal;background:#211f1c;border-radius:.08em;backface-visibility:hidden}
+.pl .cima{clip-path:inset(0 0 50% 0)}.pl .baixo{clip-path:inset(50% 0 0 0);background:#1b1917}.pl .cai,.pl .sobe{z-index:3}
+
+.parede{display:block;width:100%;height:100%;background:var(--fundo)}
+.titulo{display:grid;color:var(--branco);text-transform:uppercase}
+.titulo>span{display:block}
+.titulo{font-size:calc(var(--ch) * 3.1);line-height:calc(var(--ch) * 4)}
+.titulo .palhetas{--pw:calc(var(--cw) * 4);--ph:calc(var(--ch) * 4);display:flex}
+.titulo .pl{font-weight:800;font-size:calc(var(--ch) * 2.95)}
+.titulo .pl.vazia{visibility:hidden}
+@media (max-width:1099px){.titulo{font-size:calc(var(--ch) * 2.4);line-height:calc(var(--ch) * 3)}.titulo .palhetas{--pw:calc(var(--cw) * 3);--ph:calc(var(--ch) * 3)}.titulo .pl{font-size:calc(var(--ch) * 2.2)}}
+
+.placa{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.placa h2{display:flex;align-items:center;gap:.25em}
+.placa p{font-size:1.15rem;font-weight:600;max-width:36em}
+@media (max-width:760px){.placa{grid-template-columns:1fr}}
+footer{background:var(--placa);padding:34px var(--lado);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
