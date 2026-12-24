@@ -73,7 +73,7 @@ export const FORMAS = {
       if (sin(x * 13 + z * 5) * sin(z * 12 - x * 4) > 0.72) return [0.25, 0.42, 0.14];
       return mix3([1, 0.76, 0.32], CASCA, suave(-0.2, 0.9, sin(x * 7) * sin(z * 7)));
     },
-    zoom: 0.92, inclina: 0.66, temperos: true,
+    zoom: 0.85, inclina: 0.66, temperos: true,
   },
   aviao: {
     dist: (x, y, z) => {

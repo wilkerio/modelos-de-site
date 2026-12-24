@@ -29,12 +29,12 @@ function relogio() {
   const m = minutos(), p = proxima();
   $("#relogio").textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
   $("#prox-hora").textContent = p.hora; $("#prox-pao").textContent = PAES[p.pao][0]; $("#prox-falta").textContent = `Portão ${p.portao}, ${p.amanha ? "amanhã, " : ""}${quanto(p.falta)}`;
-  for (const s of SAIDAS) { const [e, t] = situacao(s, m); s.tr.dataset.estado = e; s.ls.escreve(t); $(".acao span", s.tr).textContent = s.min < m ? "Amanhã" : "Reservar"; }
+  for (const s of SAIDAS) { const [e, t] = situacao(s, m); s.tr.dataset.estado = e; s.ls.escreve(t); $(".acao span", s.tr).textContent = e === "foi" ? "Amanhã" : "Reservar"; }
 }
 relogio(); setInterval(relogio, 5000);
 // o painel inteiro bate quando entra na tela
 if (!CALMO) {
-  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); SAIDAS.forEach((s, i) => setTimeout(() => { for (const l of [s.lh, s.ln, s.ls]) l.escreve(l.dito.textContent, { tudo: true, voltas: 3 }); }, i * 110)); }, { threshold: 0.25 }).observe($(".quadro"));
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); SAIDAS.forEach((s, i) => setTimeout(() => { for (const l of [s.lh, s.ln, s.ls]) l.escreve(l.dito.textContent, { tudo: true, voltas: 2, demora: 16 }); }, i * 70)); }, { threshold: 0.25 }).observe($(".quadro"));
   titulos.slice(0, 3).forEach((t, i) => setTimeout(() => t.escreve(t.dito.textContent, { tudo: true, voltas: 5, demora: 45 }), 250 + i * 260));
 }
 
@@ -84,13 +84,13 @@ const jan = new Parede($("#janela"), { calmo: CALMO }), dinheiro = (v) => "R$ " 
 const escolhido = () => $("input[name=pao]:checked").value;
 function quadroJanela() { const { cols, lins } = jan, alvo = new Uint8Array(cols * lins).fill(0); for (let n = 0; n < alvo.length; n++) alvo[n] = ceu(4, n % cols, (n / cols) | 0, cols, lins); pinta(alvo, cols, lins, FORMAS[escolhido()], { giro: gJan, tomba: -0.12, cx: cols * 0.46, cy: lins * 0.53, raio: cols * 0.215, dentro: jan.fim }); jan.mostra(alvo); }
 function horas(preferida) {
-  const ss = SAIDAS.filter((s) => s.pao === escolhido()), qual = ss.find((s) => s.hora === preferida) || ss.find((s) => s.min >= minutos()) || ss[0];
+  const ss = SAIDAS.filter((s) => s.pao === escolhido()), qual = ss.find((s) => s.hora === preferida) || ss.find((s) => s.min >= minutos() - 40) || ss[0];
   $("#horas").replaceChildren(...ss.map((s) => { const l = document.createElement("label"), i = document.createElement("input"), t = document.createElement("span"); i.type = "radio"; i.name = "hora"; i.value = s.hora; i.checked = s === qual; t.textContent = s.hora; l.append(i, t); return l; }));
 }
 function bilhete() {
   const p = escolhido(), h = $("input[name=hora]:checked").value, s = SAIDAS.find((x) => x.hora === h && x.pao === p), [nome, preco, cod] = PAES[p];
   $("#b-pao").textContent = nome; $("#b-hora").textContent = h; $("#b-portao").textContent = s.portao; $("#b-q").textContent = $("#quantos").textContent = qtd; $("#b-total").textContent = dinheiro(preco * qtd); $("#menos").disabled = qtd < 2;
-  codigos[0].escreve(cod); $("#b-dica").textContent = `Portão ${s.portao} aberto por 2 horas depois da fornada${s.min < minutos() ? ". A de hoje já saiu, esta vale para amanhã." : "."}`;
+  codigos[0].escreve(cod); $("#b-dica").textContent = `Portão ${s.portao} aberto por 2 horas depois da fornada${s.min < minutos() - 40 ? ". A de hoje já saiu, esta vale para amanhã." : "."}`;
   $("#emitir").href = "https://wa.me/5561992495005?text=" + encodeURIComponent(`Quero um site no estilo do Pão Pontual. No modelo, emiti um bilhete: ${qtd} x ${nome}, fornada das ${h}.`);
   let x = 7; for (const c of cod + h + qtd) x = (x * 31 + c.charCodeAt(0)) >>> 0;
   $(".barras").replaceChildren(...Array.from({ length: 46 }, () => { const i = document.createElement("i"); x = (x * 1103515245 + 12345) >>> 0; i.style.flex = `${1 + ((x >>> 16) % 4)} 0 0`; i.style.marginRight = `${2 + ((x >>> 20) % 3)}px`; return i; }));
@@ -108,7 +108,7 @@ function quadroFim() {
     const n = j * cols + i, b = (BAYER[(j & 3) * 4 + (i & 3)] + 0.5) / 16, y = j / lins * 2.6; alvo[n] = [27, 26, 28, 28][Math.min(3, Math.floor(y) + (y % 1 > b ? 1 : 0))];
     const x = i + Math.floor(v * 7), nu = Math.sin(x * 0.19 + Math.floor(j / 7) * 2.4) + Math.sin(x * 0.071 + Math.floor(j / 7)) - Math.abs((j % 7) - 3) * 0.42; if (nu > 0.75) alvo[n] = 28;
   }
-  pinta(alvo, cols, lins, FORMAS.aviao, { giro: -0.62 + Math.sin(v * 0.6) * 0.16, inclina: 0.5 + Math.sin(v * 0.45) * 0.1, tomba: 0.2 + Math.sin(v * 0.8) * 0.07, cx: cols * (estreito ? 0.5 : 0.52), cy: lins * (estreito ? 0.27 : 0.36) + Math.sin(v * 0.9) * 0.8, raio: estreito ? 10.5 : cols * 0.21, dentro: fim.fim });
+  pinta(alvo, cols, lins, FORMAS.aviao, { giro: -0.62 + Math.sin(v * 0.6) * 0.16, inclina: 0.5 + Math.sin(v * 0.45) * 0.1, tomba: 0.2 + Math.sin(v * 0.8) * 0.07, cx: cols * (estreito ? 0.5 : 0.52), cy: lins * (estreito ? 0.27 : 0.4) + Math.sin(v * 0.9) * 0.8, raio: estreito ? 10.5 : cols * 0.21, dentro: fim.fim });
   fim.mostra(alvo);
 }
 
@@ -130,6 +130,7 @@ function mede() {
   const r = $("#janela").getBoundingClientRect(); jan.mede(44, r.width, r.height); letras = grade(abre.cols, abre.lins);
   larg = fita.scrollWidth / 2; quadroAbertura(true); quadroPreparo(true); quadroFim(); horas($("input[name=hora]:checked")?.value); bilhete();
 }
+$(`input[name=pao][value=${proxima().pao}]`).checked = true; // o bilhete já abre na próxima fornada
 mede(); let esperaMede; addEventListener("resize", () => { clearTimeout(esperaMede); esperaMede = setTimeout(mede, 180); });
 document.fonts?.ready.then(() => { for (const p of [abre]) { p.molde(); for (let n = 0; n < p.agora.length; n++) p.casa(n, 1); } larg = fita.scrollWidth / (CALMO ? 1 : 2); });
 
