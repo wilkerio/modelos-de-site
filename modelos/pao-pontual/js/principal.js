@@ -18,7 +18,7 @@ const quanto = (f) => (f === 0 ? "saindo agora" : f < 60 ? `faltam ${f} min` : `
 /* ---------- letreiros ---------- */
 const titulos = $$(".titulo > span").map((e) => new Letreiro(e));
 for (const s of SAIDAS) {
-  s.lh = new Letreiro($(".hora", s.tr), { casas: 5 }); s.ln = new Letreiro($("th", s.tr), { casas: 15 }); s.ls = new Letreiro($(".situacao", s.tr), { casas: 12 });
+  s.lh = new Letreiro($(".hora", s.tr), { casas: 5 }); s.ln = new Letreiro($("th", s.tr), { casas: 15 }); s.ls = new Letreiro($(".situacao", s.tr), { casas: 12 }); s.lh.leve = s.ln.leve = s.ls.leve = true;
 }
 const lHora = new Letreiro($("#hora-preparo")), codigos = $$(".cod").map((e) => new Letreiro(e));
 function situacao(s, m) {
@@ -29,7 +29,7 @@ function relogio() {
   const m = minutos(), p = proxima();
   $("#relogio").textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
   $("#prox-hora").textContent = p.hora; $("#prox-pao").textContent = PAES[p.pao][0]; $("#prox-falta").textContent = `Portão ${p.portao}, ${p.amanha ? "amanhã, " : ""}${quanto(p.falta)}`;
-  for (const s of SAIDAS) { const [e, t] = situacao(s, m); s.tr.dataset.estado = e; s.ls.escreve(t); }
+  for (const s of SAIDAS) { const [e, t] = situacao(s, m); s.tr.dataset.estado = e; s.ls.escreve(t); $(".acao span", s.tr).textContent = s.min < m ? "Amanhã" : "Reservar"; }
 }
 relogio(); setInterval(relogio, 5000);
 // o painel inteiro bate quando entra na tela
@@ -74,7 +74,7 @@ function quadroPreparo(forca) {
   const bruto = progresso(), t = CALMO ? Math.round(bruto) : degrau(bruto), { cols, lins } = prep, k = Math.min(3, Math.floor(t)), f = t - k, alvo = new Uint8Array(cols * lins), estreito = cols === 32;
   if (!forca && CALMO && t === tAgora) return; tAgora = t;
   for (let j = 0; j < lins; j++) for (let i = 0; i < cols; i++) { const ordem = (i / cols) * 0.72 + (BAYER[(j & 3) * 4 + (i & 3)] / 16) * 0.26 + 0.01; alvo[j * cols + i] = ceu(f > ordem ? k + 1 : k, i, j, cols, lins); }
-  pinta(alvo, cols, lins, massa(t), { giro: CALMO ? 0.45 : gPrep, tomba: -0.1, cx: estreito ? 16 : cols === 52 ? 37 : 51, cy: estreito ? lins * 0.31 : lins * 0.45, raio: estreito ? 10 : cols === 52 ? 10.5 : 15, dentro: prep.fim });
+  pinta(alvo, cols, lins, massa(t), { giro: CALMO ? 0.45 : gPrep, tomba: -0.1, cx: estreito ? 16 : cols === 52 ? 37 : 51, cy: estreito ? lins * 0.31 : lins * 0.41, raio: estreito ? 10 : cols === 52 ? 10.5 : 15, dentro: prep.fim });
   prep.mostra(alvo);
   const m = Math.round((MINUTOS[k] + (MINUTOS[k + 1] - MINUTOS[k]) * f) / 5) * 5 % 1440; lHora.escreve(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"), { voltas: 0, demora: 0 });
 }

@@ -73,7 +73,7 @@ export const FORMAS = {
       if (sin(x * 13 + z * 5) * sin(z * 12 - x * 4) > 0.72) return [0.25, 0.42, 0.14];
       return mix3([1, 0.76, 0.32], CASCA, suave(-0.2, 0.9, sin(x * 7) * sin(z * 7)));
     },
-    zoom: 1.06, inclina: 0.8,
+    zoom: 0.92, inclina: 0.66, temperos: true,
   },
   aviao: {
     dist: (x, y, z) => {
@@ -113,7 +113,7 @@ export function massa(t) {
 }
 
 const ALVO = CORES.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255));
-const PINTA = [...Array(15).keys()].map((i) => i + 1); // só as cores de pão entram na escolha
+const PINTA = [...Array(13).keys()].map((i) => i + 1), TODAS = [...PINTA, 14, 15]; // vermelho e verde são só da focaccia
 const longe = (r, g, b, k) => { const c = ALVO[k]; return (r - c[0]) ** 2 * 1.1 + (g - c[1]) ** 2 * 1.6 + (b - c[2]) ** 2 * 0.8; };
 
 // Pinta a forma dentro de `alvo` (uma cor por palheta). Devolve quem é fundo como 0.
@@ -132,7 +132,7 @@ export function pinta(alvo, cols, lins, forma, { giro = 0, cx, cy, raio, razao =
     const claro = nx * luz[0] + ny * luz[1] + nz * luz[2], borda = 1 + (nx * d[0] + ny * d[1] + nz * d[2]);
     const l = 0.34 + 0.82 * max(0, claro * 0.85 + 0.15) - 0.22 * borda * borda, brilho = max(0, claro) ** 14 * 0.16;
     const p = forma.cor(x, y, z), r = p[0] * l + brilho, g = p[1] * l + brilho, b = p[2] * l * 0.96 + brilho * 0.8;
-    let melhor = 1, dm = 9; for (const k of PINTA) { const q = longe(r, g, b, k); if (q < dm) { dm = q; melhor = k; } }
+    let melhor = 1, dm = 9; for (const k of forma.temperos ? TODAS : PINTA) { const q = longe(r, g, b, k); if (q < dm) { dm = q; melhor = k; } }
     // a palheta só vira se a cor nova for claramente melhor que a de agora
     const agora = dentro ? dentro[n] : 0; if (agora >= 1 && agora <= 15 && longe(r, g, b, agora) < dm + 0.012) melhor = agora;
     alvo[n] = melhor;

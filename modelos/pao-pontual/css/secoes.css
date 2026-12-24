@@ -22,9 +22,10 @@
 .relogio{color:var(--placa);font-family:var(--mono)}
 table{width:100%;border-collapse:collapse}
 thead th{text-align:left;font-size:.95rem;font-weight:600;color:var(--placa);padding:0 4px 10px}
-tbody td,tbody th{text-align:left;padding:4px;font-weight:700;font-size:clamp(1rem,1.75vw,1.6rem);border-top:1px solid #2c2926}
-tbody .palhetas{--pw:calc(1.02em * .74);--ph:1.6em;font-family:var(--mono);font-weight:700}
-.situacao{color:var(--placa)}
+tbody td,tbody th{text-align:left;vertical-align:middle;padding:5px 4px;font-weight:700;font-size:clamp(1rem,2.15vw,2.1rem);line-height:1;border-top:1px solid #2c2926}
+tbody .palhetas{--pw:.74em;--ph:1.5em;font-family:var(--mono);font-weight:700}
+tbody .pl::after{opacity:.5;height:1px}
+.portao{font-family:var(--mono)}
 tr[data-estado=agora] .situacao .pl,tr[data-estado=agora] .situacao .pl i{background:var(--placa);color:var(--preto)}
 tr[data-estado=foi] .pl{color:#8d877d}
 .acao{text-align:right!important}

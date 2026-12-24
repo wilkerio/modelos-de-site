@@ -27,8 +27,8 @@ export class Letreiro {
   gira(s, a, b, fim) {
     s.classList.remove("vazia"); s.dataset.c = b; s.innerHTML = ""; const faz = (cl, c) => { const e = document.createElement("i"); e.className = cl; e.textContent = c; s.append(e); return e; };
     faz("cima", b); faz("baixo", a); const x = faz("cima cai", a), y = faz("baixo sobe", b), t = this.passo;
-    x.animate([{ transform: "rotateX(0)", filter: "brightness(1)" }, { transform: "rotateX(-90deg)", filter: "brightness(.35)" }], { duration: t / 2, fill: "forwards", easing: "ease-in" });
-    const f = y.animate([{ transform: "rotateX(90deg)", filter: "brightness(1.5)" }, { transform: "rotateX(0)", filter: "brightness(1)" }], { duration: t / 2, delay: t / 2, fill: "both", easing: "ease-out" });
+    x.animate(this.leve ? [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }] : [{ transform: "rotateX(0)", filter: "brightness(1)" }, { transform: "rotateX(-90deg)", filter: "brightness(.35)" }], { duration: t / 2, fill: "forwards", easing: "ease-in" });
+    const f = y.animate(this.leve ? [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }] : [{ transform: "rotateX(90deg)", filter: "brightness(1.5)" }, { transform: "rotateX(0)", filter: "brightness(1)" }], { duration: t / 2, delay: t / 2, fill: "both", easing: "ease-out" });
     f.onfinish = () => { estala(1); fim(); };
   }
 }

@@ -37,7 +37,7 @@ button{cursor:pointer}
 .botao:hover .ic{transform:translateX(5px)}
 
 /* letra em palheta */
-.palhetas{display:inline-flex}
+.palhetas{display:inline-flex;vertical-align:middle}
 .pl{position:relative;display:inline-block;width:var(--pw,1.1ch);height:var(--ph,1.5em);line-height:calc(var(--ph,1.5em) * 1.1);text-align:center;background:linear-gradient(#262320 0 50%,#1b1917 50%);color:var(--branco);border-radius:.08em;box-shadow:inset 0 0 0 1px var(--fundo);perspective:6em;font-style:normal;letter-spacing:0;white-space:pre}
 .pl::after{content:"";position:absolute;inset:calc(50% - .5px) 0 auto;height:max(1px,.025em);background:var(--fundo);z-index:4}
 .pl i{position:absolute;inset:0;font-style:normal;background:#211f1c;border-radius:.08em;backface-visibility:hidden}
