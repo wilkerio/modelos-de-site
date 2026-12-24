@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pão Pontual, padaria com hora de partir</title>
+<meta name="description" content="Padaria de fermentação natural com painel de partidas: veja que horas sai a próxima fornada, acompanhe a massa por 16 horas e reserve o seu pão.">
+<meta name="theme-color" content="#ffc600">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&amp;family=Overpass+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/secoes.css">
+<script type="module" src="js/principal.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M2 10h13L9.500 4.500 12 2l10 10-10 10-2.500-2.500L15 14H2z"/></symbol>
+  <symbol id="desce" viewBox="0 0 24 24"><path d="M10 2v13L4.500 9.500 2 12l10 10 10-10-2.500-2.500L14 15V2z"/></symbol>
+  <symbol id="mais" viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></symbol>
+  <symbol id="pao" viewBox="0 0 48 32"><path fill-rule="evenodd" d="M12 3h24c7 0 11 5 11 12v8c0 4-2 6-6 6H7c-4 0-6-2-6-6v-8C1 8 5 3 12 3zm-1 13 5-8 4 .8-5 8zm10.500 0 5-8 4 .8-5 8zm10.500 0 5-8 4 .8-5 8z"/></symbol>
+  <symbol id="manteiga" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M6 48h52v6H6zM12 24h28l12 8v12H12zm4 5v10h8V29z"/></symbol>
+  <symbol id="geleia" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M17 6h30v9H17zM15 18h34c4 3 5 7 5 11v22c0 5-3 7-7 7H17c-4 0-7-2-7-7V29c0-4 1-8 5-11zm3 14v14h28V32zm8 7a5 5 0 1 0 10 0 5 5 0 0 0-10 0z"/></symbol>
+  <symbol id="cafe" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M8 24h38v4h4c6 0 9 4 9 9s-4 10-11 10h-4c-2 4-5 6-9 6H20C12 53 8 47 8 40zm38 9v9h2c4 0 6-2 6-5s-2-4-5-4zM18 6h5v12h-5zm12 0h5v12h-5z"/></symbol>
+  <symbol id="queijo-p" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M4 32 44 12c9 2 15 9 16 20zM4 36h56v18H4zm12 5a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm24-1a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></symbol>
+  <symbol id="faca" viewBox="0 0 64 64"><path d="M4 22h40c8 0 14 6 15 14H38l-3-4-3 4-3-4-3 4-3-4-3 4-3-4-3 4H4zM4 42h56v6H4z"/></symbol>
+  <symbol id="saco" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M20 6h24l-4 12H24zM22 21h20c9 7 14 16 14 26 0 7-4 11-11 11H19C12 58 8 54 8 47c0-10 5-19 14-26zm-1 20v7h22v-7c0-4-3-6-7-6h-8c-4 0-7 2-7 6z"/></symbol>
+</svg>
+<a class="pula" href="#partidas">Ir para as partidas</a>
+<header class="topo">
+  <a class="marca" href="#inicio"><svg class="ic " aria-hidden="true"><use href="#pao"/></svg><span>Pão Pontual</span></a>
+  <nav aria-label="Principal"><a href="#partidas">Partidas</a><a href="#preparo">Preparo</a><a href="#bilhete">Bilhete</a><a href="#bagagem">Bagagem de mão</a><a href="#informacoes">Informações</a></nav>
+  <details class="menu"><summary>Menu</summary><div><a href="#partidas">Partidas</a><a href="#preparo">Preparo</a><a href="#bilhete">Bilhete</a><a href="#bagagem">Bagagem de mão</a><a href="#informacoes">Informações</a></div></details>
+</header>
+<main>
+  <section class="abertura" id="inicio">
+    <canvas class="parede" id="parede-abertura" aria-hidden="true"></canvas>
+    <div class="frente">
+      <h1 class="titulo"><span>Pão quente</span> <span>tem hora</span> <span>de partir</span></h1>
+      <p class="chamada">Padaria de fermentação natural com oito fornadas por dia. Cada uma sai no minuto marcado, então você chega junto com o pão.</p>
+      <a class="proxima" href="#partidas">
+        <span class="rotulo">Próxima fornada</span>
+        <span class="linha"><b id="prox-hora">10:00</b><strong id="prox-pao">Filão de levain</strong></span>
+        <span class="falta" id="prox-falta">Veja o painel de hoje</span>
+        <svg class="ic " aria-hidden="true"><use href="#desce"/></svg>
+      </a>
+    </div>
+    <button class="barulho" type="button" aria-pressed="false" hidden>Ligar o barulho do painel</button>
+  </section>
+
+  <section class="partidas" id="partidas">
+    <div class="placa"><h2>Partidas <svg class="ic " aria-hidden="true"><use href="#seta"/></svg></h2><p>O painel segue o relógio do seu aparelho. Chegou na hora da saída, pegou o pão no melhor momento da vida dele.</p></div>
+    <div class="quadro">
+      <div class="cabeca"><span>Fornadas de hoje</span><span id="relogio" class="relogio">00:00</span></div>
+      <table>
+        <caption class="so-leitor">Horário das fornadas de hoje</caption>
+        <thead><tr><th scope="col">Hora</th><th scope="col">Destino: sua mesa</th><th scope="col">Portão</th><th scope="col">Situação</th><th scope="col"><span class="so-leitor">Reserva</span></th></tr></thead>
+        <tbody>
+          <tr data-saida="06:10" data-pao="frances"><td class="hora">06:10</td><th scope="row">Pão francês</th><td class="portao">1</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="06:10" data-pao="frances" aria-label="Reservar Pão francês das 06:10"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="07:00" data-pao="croissant"><td class="hora">07:00</td><th scope="row">Croissant</th><td class="portao">3</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="07:00" data-pao="croissant" aria-label="Reservar Croissant das 07:00"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="08:30" data-pao="baguete"><td class="hora">08:30</td><th scope="row">Baguete</th><td class="portao">1</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="08:30" data-pao="baguete" aria-label="Reservar Baguete das 08:30"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="10:00" data-pao="filao"><td class="hora">10:00</td><th scope="row">Filão de levain</th><td class="portao">2</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="10:00" data-pao="filao" aria-label="Reservar Filão de levain das 10:00"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="11:30" data-pao="focaccia"><td class="hora">11:30</td><th scope="row">Focaccia</th><td class="portao">3</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="11:30" data-pao="focaccia" aria-label="Reservar Focaccia das 11:30"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="15:00" data-pao="broa"><td class="hora">15:00</td><th scope="row">Broa de milho</th><td class="portao">2</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="15:00" data-pao="broa" aria-label="Reservar Broa de milho das 15:00"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="16:20" data-pao="queijo"><td class="hora">16:20</td><th scope="row">Pão de queijo</th><td class="portao">3</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="16:20" data-pao="queijo" aria-label="Reservar Pão de queijo das 16:20"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+          <tr data-saida="17:40" data-pao="frances"><td class="hora">17:40</td><th scope="row">Pão francês</th><td class="portao">1</td><td class="situacao">No horário</td><td class="acao"><button type="button" data-reserva="17:40" data-pao="frances" aria-label="Reservar Pão francês das 17:40"><span>Reservar</span><svg class="ic " aria-hidden="true"><use href="#seta"/></svg></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="preparo" id="preparo">
+    <div class="cena" aria-hidden="true"><canvas class="parede" id="parede-preparo"></canvas><span class="hora-grande" id="hora-preparo">18:00</span></div>
+    <div class="historia">
+      <div class="abre"><div class="cartao amarelo"><h2>O filão das 10h decola na véspera</h2><p>São 16 horas entre a farinha e o balcão. Role a página: o relógio anda e a massa vai junto.</p></div></div>
+        <article class="etapa" data-etapa="0">
+          <div class="cartao"><p class="quando"><b>18:00</b> Véspera</p><h3>Check-in</h3><p>Farinha, água, sal e levain se apresentam no balcão. São quatro passageiros e nenhum clandestino: sem fermento químico, sem conservante, sem melhorador.</p></div>
+        </article>
+        <article class="etapa" data-etapa="1">
+          <div class="cartao"><p class="quando"><b>19:30</b> Véspera</p><h3>Embarque</h3><p>A massa recebe quatro dobras, uma a cada meia hora. Ninguém sova com pressa. É aqui que ela ganha força para segurar o ar lá dentro.</p></div>
+        </article>
+        <article class="etapa" data-etapa="2">
+          <div class="cartao"><p class="quando"><b>22:00</b> Madrugada</p><h3>Voo noturno</h3><p>Dez horas na geladeira, a 4 graus. O frio segura o crescimento e deixa o sabor trabalhar. Enquanto a cidade dorme, o pão pega gosto.</p></div>
+        </article>
+        <article class="etapa" data-etapa="3">
+          <div class="cartao"><p class="quando"><b>09:05</b> Manhã</p><h3>Turbulência</h3><p>Um corte de lâmina na casca e forno a 250 graus, com vapor. O pão salta nos primeiros minutos e abre exatamente onde a lâmina mandou.</p></div>
+        </article>
+        <article class="etapa" data-etapa="4">
+          <div class="cartao"><p class="quando"><b>10:00</b> Manhã</p><h3>Pouso</h3><p>Quarenta e cinco minutos depois ele já está na grade, estalando baixinho. Vai para o Portão 2 inteiro e morno. Para cortar, espere esfriar.</p></div>
+        </article>
+    </div>
+  </section>
+
+  <section class="bilhete" id="bilhete">
+    <div class="placa clara"><h2>Emita seu bilhete</h2><p>Escolha o pão, a fornada e quantos embarcam. Ele fica no portão com o seu nome.</p></div>
+    <div class="guiche">
+      <div class="escolhas">
+        <fieldset><legend>Quem viaja</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="pao" value="frances"><span><b>Pão francês</b><small>R$ 1,60, unidade</small></span></label>
+            <label><input type="radio" name="pao" value="croissant"><span><b>Croissant</b><small>R$ 13,00, unidade</small></span></label>
+            <label><input type="radio" name="pao" value="baguete"><span><b>Baguete</b><small>R$ 14,00, unidade</small></span></label>
+            <label><input type="radio" name="pao" value="filao" checked><span><b>Filão de levain</b><small>R$ 32,00, 800 g</small></span></label>
+            <label><input type="radio" name="pao" value="focaccia"><span><b>Focaccia</b><small>R$ 24,00, pedaço de 400 g</small></span></label>
+            <label><input type="radio" name="pao" value="broa"><span><b>Broa de milho</b><small>R$ 19,00, 500 g</small></span></label>
+            <label><input type="radio" name="pao" value="queijo"><span><b>Pão de queijo</b><small>R$ 6,50, unidade</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="horas"><legend>Fornada</legend><div id="horas"><label><input type="radio" name="hora" value="10:00" checked><span>10:00</span></label></div></fieldset>
+        <div class="quantos"><span id="rot-q">Quantos</span><button type="button" id="menos" aria-label="Tirar um">&minus;</button><output id="quantos" aria-labelledby="rot-q">1</output><button type="button" id="soma" aria-label="Pôr mais um">+</button></div>
+      </div>
+      <div class="cartao-embarque">
+        <div class="tira"><span><svg class="ic " aria-hidden="true"><use href="#pao"/></svg> Cartão de embarque</span><span>Pão Pontual</span></div>
+        <div class="corpo">
+          <canvas id="janela" aria-hidden="true"></canvas>
+          <div class="rota"><p><small>De</small><b class="cod">FRN</b><span>Forno</span></p><svg class="ic " aria-hidden="true"><use href="#seta"/></svg><p><small>Para</small><b class="cod">MSA</b><span>Sua mesa</span></p></div>
+          <p class="passageiro"><small>Passageiro</small><b id="b-pao">Filão de levain</b></p>
+          <dl><div><dt>Fornada</dt><dd id="b-hora">10:00</dd></div><div><dt>Portão</dt><dd id="b-portao">2</dd></div><div><dt>Assentos</dt><dd id="b-q">1</dd></div><div><dt>Total</dt><dd id="b-total">R$ 32,00</dd></div></dl>
+        </div>
+        <div class="canhoto"><span class="barras" aria-hidden="true"></span><p id="b-dica">Portão aberto por 2 horas depois da fornada.</p>
+          <a class="botao" id="emitir" href="https://wa.me/5561992495005?text=Quero%20um%20site%20no%20estilo%20do%20P%C3%A3o%20Pontual.">Reservar pelo WhatsApp <svg class="ic " aria-hidden="true"><use href="#seta"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagagem" id="bagagem">
+    <div class="placa escura"><h2>Bagagem de mão</h2><p>O que costuma sair da padaria junto com o pão. Pode retirar na esteira.</p></div>
+    <div class="esteira" data-faixa>
+      <ul>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#manteiga"/></svg><h3>Manteiga da casa</h3><p>Batida toda manhã, com flor de sal.</p><p class="preco">R$ 18, pote de 150 g</p></div></li>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#geleia"/></svg><h3>Geleia de jabuticaba</h3><p>Pouco açúcar e casca junto, para ter cor.</p><p class="preco">R$ 26, vidro de 220 g</p></div></li>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#cafe"/></svg><h3>Café coado</h3><p>Passado na hora, no balcão ou para levar.</p><p class="preco">R$ 8, copo de 180 ml</p></div></li>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#queijo-p"/></svg><h3>Queijo meia cura</h3><p>Fatiado na grossura que você pedir.</p><p class="preco">R$ 21, 150 g</p></div></li>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#faca"/></svg><h3>Fatiador</h3><p>A gente corta seu filão em fatias de 1 ou 2 dedos.</p><p class="preco">Sem custo</p></div></li>
+          <li><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#saco"/></svg><h3>Saco de pano</h3><p>Deixa a casca respirar até o dia seguinte.</p><p class="preco">R$ 29, algodão cru</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#manteiga"/></svg><h3>Manteiga da casa</h3><p>Batida toda manhã, com flor de sal.</p><p class="preco">R$ 18, pote de 150 g</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#geleia"/></svg><h3>Geleia de jabuticaba</h3><p>Pouco açúcar e casca junto, para ter cor.</p><p class="preco">R$ 26, vidro de 220 g</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#cafe"/></svg><h3>Café coado</h3><p>Passado na hora, no balcão ou para levar.</p><p class="preco">R$ 8, copo de 180 ml</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#queijo-p"/></svg><h3>Queijo meia cura</h3><p>Fatiado na grossura que você pedir.</p><p class="preco">R$ 21, 150 g</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#faca"/></svg><h3>Fatiador</h3><p>A gente corta seu filão em fatias de 1 ou 2 dedos.</p><p class="preco">Sem custo</p></div></li>
+          <li aria-hidden=true class=copia><div class="mala"><svg class="ic grande" aria-hidden="true"><use href="#saco"/></svg><h3>Saco de pano</h3><p>Deixa a casca respirar até o dia seguinte.</p><p class="preco">R$ 29, algodão cru</p></div></li>
+      </ul>
+      <div class="borracha" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="informacoes" id="informacoes">
+    <div class="interroga" aria-hidden="true">?</div>
+    <div><h2>Informações</h2>
+      <div class="duvidas">
+          <details open><summary>Cheguei e o pão já tinha saído. E agora?<svg class="ic " aria-hidden="true"><use href="#mais"/></svg></summary><p>Olhe a próxima saída no painel. Se você reservou, o seu fica separado no Portão até duas horas depois da fornada.</p></details>
+          <details><summary>Preciso reservar?<svg class="ic " aria-hidden="true"><use href="#mais"/></svg></summary><p>Para pão francês e pão de queijo, não. Filão, focaccia e broa saem em quantidade certa, então a reserva garante o seu.</p></details>
+          <details><summary>Como faço o filão durar?<svg class="ic " aria-hidden="true"><use href="#mais"/></svg></summary><p>No saco de pano, com o corte virado para baixo, ele vai bem por três dias. Depois disso, fatie e congele: vai direto da gaveta para a torradeira.</p></details>
+          <details><summary>Tem pão sem glúten?<svg class="ic " aria-hidden="true"><use href="#mais"/></svg></summary><p>Não. Tudo aqui passa pela mesma bancada, com farinha de trigo no ar. Quem tem doença celíaca não deve comer nossos pães.</p></details>
+          <details><summary>Posso mudar o horário da minha reserva?<svg class="ic " aria-hidden="true"><use href="#mais"/></svg></summary><p>Pode, até a véspera, porque a massa do filão começa 16 horas antes. É só avisar pelo WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fim" id="fim">
+    <canvas class="parede" id="parede-fim" aria-hidden="true"></canvas>
+    <div class="frente">
+      <h2 class="titulo menor"><span>Última</span> <span>chamada</span></h2>
+      <div class="cartao"><p>Gostou da ideia de um site que trabalha no horário do seu negócio? A Wilker Digital faz um com a sua cara.</p>
+      <a class="botao" href="https://wa.me/5561992495005?text=Quero%20um%20site%20no%20estilo%20do%20P%C3%A3o%20Pontual.">Quero um site neste estilo <svg class="ic " aria-hidden="true"><use href="#seta"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<footer><p class="marca"><svg class="ic " aria-hidden="true"><use href="#pao"/></svg><span>Pão Pontual</span></p><p>Modelo demonstrativo criado pela <a href="https://wilkerdigital.com.br">Wilker Digital</a>. Marca e textos inventados.</p></footer>
+</body>
+</html>
