@@ -55,6 +55,7 @@ button{cursor:pointer}
 .placa{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
 .placa h2{display:flex;align-items:center;gap:.25em}
 .placa p{font-size:1.15rem;font-weight:600;max-width:36em}
-@media (max-width:760px){.placa{grid-template-columns:1fr}}
+@media (max-width:1100px){.placa{grid-template-columns:1fr}}
+@media (max-width:380px){.botao{font-size:1.02rem;gap:10px;padding-inline:14px}}
 footer{background:var(--placa);padding:34px var(--lado);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-weight:600}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

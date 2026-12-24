@@ -31,7 +31,7 @@ tr[data-estado=foi] .pl{color:#8d877d}
 .acao{text-align:right!important}
 .acao button{display:inline-flex;align-items:center;gap:10px;background:none;border:2px solid var(--placa);color:var(--placa);font-weight:800;font-size:1rem;padding:10px 14px 7px;border-radius:3px}
 .acao button:hover{background:var(--placa);color:var(--preto)}
-@media (max-width:1100px){.acao button span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
+@media (max-width:760px){.acao button span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
 @media (max-width:760px){
   .partidas{padding-inline:10px}.partidas .placa{padding-inline:8px}
   thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
