@@ -29,7 +29,8 @@ function relogio() {
   const m = minutos(), p = proxima();
   $("#relogio").textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
   $("#prox-hora").textContent = p.hora; $("#prox-pao").textContent = PAES[p.pao][0]; $("#prox-falta").textContent = `Portão ${p.portao}, ${p.amanha ? "amanhã, " : ""}${quanto(p.falta)}`;
-  for (const s of SAIDAS) { const [e, t] = situacao(s, m); s.tr.dataset.estado = e; s.ls.escreve(t); $(".acao span", s.tr).textContent = e === "foi" ? "Amanhã" : "Reservar"; }
+  const virou = m > SAIDAS.at(-1).min + 40; $(".cabeca span").textContent = $("caption").textContent = virou ? "Fornadas de amanhã" : "Fornadas de hoje"; // à noite o painel já mostra o dia seguinte
+  for (const s of SAIDAS) { const [e, t] = situacao(s, virou ? m - 1440 : m); s.tr.dataset.estado = e; s.ls.escreve(t); $(".acao span", s.tr).textContent = e === "foi" ? "Amanhã" : "Reservar"; }
 }
 relogio(); setInterval(relogio, 5000);
 // o painel inteiro bate quando entra na tela
