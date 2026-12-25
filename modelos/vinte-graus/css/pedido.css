@@ -40,7 +40,7 @@ fieldset button[aria-pressed="true"]::before { background: linear-gradient(45deg
 .envia { width: 100%; background: var(--tinta); color: #fff; } .envia:hover { background: var(--brasa); }
 .aviso { margin-top: .9rem; font-size: .92rem; }
 
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
   .tira-topo { grid-template-columns: 1fr; gap: 1.6rem; padding: 5.5rem var(--borda) 2.2rem; }
   .folha { height: 60svh; }
   .tempos button { padding: 1rem 0 1rem .4rem; font-size: 1.1rem; } .tempos b { font-size: 13vw; }
@@ -49,4 +49,8 @@ fieldset button[aria-pressed="true"]::before { background: linear-gradient(45deg
   .envelope { padding: 0 1.1rem 1.3rem; margin-inline: -.3rem; transform: rotate(.8deg); }
   .aba { margin-inline: -1.1rem; padding-inline: 1.1rem; }
   legend { width: 100%; float: none; } fieldset { padding: .7rem 0; gap: .2rem .4rem; }
+}
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .envelope { padding-inline: 2.2rem; } .aba { margin-inline: -2.2rem; padding-inline: 2.2rem; }
+  .folha { height: 50svh; } .veredito { min-height: 11rem; }
 }

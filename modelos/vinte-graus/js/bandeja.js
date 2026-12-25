@@ -77,15 +77,18 @@ function comeca() {
     im.src = FOTOS[i];
   });
 
-  let escala = Math.min(devicePixelRatio || 1, 1.5), W = 1, H = 1, qual = 0, atual = null, rev = 0, fase = "entra", marca = 0, T = 0, ult = 0, vista = true, pedido = 0, lentos = 0, on = 0;
+  let escala = Math.min(devicePixelRatio || 1, 1.5), W = 1, H = 1, qual = 0, atual = null, rev = 0, fase = "entra", marca = 0, T = 0, ult = 0, vista = true, pedido = 0, lentos = 0, on = 0, topoTitulo = 400;
   const ondas = new Float32Array(24).fill(-99);
-  const mede = () => { const b = secao.getBoundingClientRect(); W = b.width; H = b.height; tela.width = Math.round(W * escala); tela.height = Math.round(H * escala); gl.viewport(0, 0, tela.width, tela.height); };
+  const titulo = secao.querySelector("h1");
+  new ResizeObserver(() => { topoTitulo = titulo.getBoundingClientRect().top - secao.getBoundingClientRect().top; if (calmo && atual) desenha(); }).observe(secao.querySelector(".chamada"));
+  const mede = () => { const b = secao.getBoundingClientRect(); W = b.width; H = b.height; topoTitulo = titulo.getBoundingClientRect().top - b.top; tela.width = Math.round(W * escala); tela.height = Math.round(H * escala); gl.viewport(0, 0, tela.width, tela.height); };
   const onda = (x, y) => { const m = Math.min(W, H); ondas.set([x / m, y / m, T], on * 3); on = (on + 1) % 8; };
 
   function desenha() {
-    const m = Math.min(W, H), cel = W <= 800, c = [W / m, H / m];
+    const m = Math.min(W, H), cel = W <= 800 || (W <= 1100 && H >= W), c = [W / m, H / m];
     // onde fica o papel: à direita no computador, no alto no celular
-    let hw = cel ? .49 : Math.min(c[0] * .285, .54), hh = hw / 1.42; let x = cel ? .53 : c[0] * .695, y = cel ? c[1] * .272 : .5, giro = cel ? -.075 : -.1;
+    let hw = cel ? .49 : Math.min(c[0] * .285, .46), hh = hw / 1.42; let x = cel ? .53 : c[0] * .695, y = cel ? c[1] * .272 : .5, giro = cel ? -.075 : -.1;
+    if (cel) { const alto = 66 / m, livre = topoTitulo / m - alto; hw = Math.min(.49, Math.max(.2, (livre / 2 - .035) * 1.36)); y = alto + livre / 2; hh = hw / 1.42; if (hw < .4) x = .56; }
     const s = Math.min(1, marca / 1.3), suave = 1 - Math.pow(1 - s, 3);
     if (fase === "entra") { x += (1 - suave) * .5; y += (1 - suave) * -1.25; giro += (1 - suave) * .5; }
     if (fase === "sai") { const k = s * s; x += k * 1.5; y += k * .3; giro += k * .4; }

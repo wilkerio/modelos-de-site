@@ -31,7 +31,7 @@
 .dentro .filme { position: absolute; margin: 0; background: #1a1b1d; }
 .dentro .filme img { filter: grayscale(1) contrast(1.06); }
 
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
   .luz { height: 100svh; }
   .luz > img { object-position: 46% 100%; }
   .frente { padding-top: 5.6rem; }
@@ -42,4 +42,8 @@
   .filme { gap: 1.4vw; padding: 6vw 1.4vw; margin-inline: -1vw !important; }
   .filme:nth-of-type(4) { margin-top: 0; }
   .filme::before, .filme::after { height: 3.2vw; background-size: 3.2vw 3.2vw; } .filme::before { top: 1.6vw; } .filme::after { bottom: 1.6vw; }
+}
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .frente h2 { max-width: 9ch; font-size: 13vw; }
+  .lupa { --l: 38vw; }
 }

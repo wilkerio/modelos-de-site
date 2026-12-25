@@ -25,7 +25,7 @@ details p { padding: 0 2rem 1.5rem 0; max-width: 34rem; }
 .fim .botao { min-height: 4.2rem; font-size: 1.25rem; padding-inline: 2.2rem; }
 .rodape { background: var(--escuro); padding: 2.2rem var(--borda) 2.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 3rem; font-size: .98rem; }
 
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
   .duvidas { grid-template-columns: 1fr; gap: 0; }
   .duvidas > img { height: 58svh; object-position: 50% 40%; }
   .duvidas > div { padding: 3.5rem var(--borda) 4.5rem; }

@@ -32,7 +32,7 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
 .topo.claro { color: var(--tinta); background: rgba(241, 244, 245, .94); }
 .marca { font: 900 1.9rem/1 var(--titulo); letter-spacing: -.04em; text-decoration: none; margin-right: auto; white-space: nowrap; padding-bottom: .25rem; }
 .menu { display: flex; gap: 1.8rem; }
-.menu a { text-decoration: none; padding: .7rem 0; border-bottom: 2px solid transparent; }
+.menu a { white-space: nowrap; text-decoration: none; padding: .7rem 0; border-bottom: 2px solid transparent; }
 .menu a:hover { border-color: var(--verm); }
 .abre { display: none; }
 
@@ -45,7 +45,7 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
 .chamada p { max-width: 27rem; margin: 2.2rem 0 1.8rem; font-size: 1.16rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
   .topo { gap: .8rem; padding: .7rem var(--borda); }
   .marca { font-size: 1.7rem; }
   .abre { display: block; background: none; border: 2px solid currentColor; border-radius: 3px; min-height: 2.7rem; padding: 0 .8rem .1rem; font-weight: 700; }
@@ -64,3 +64,14 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* tablet em pé: usa a montagem do celular, com letra e foto no tamanho da tela */
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) {
+  .abre { margin-left: 0; }
+  .chamada h1 { font-size: 13vw; }
+  .chamada p { max-width: 34rem; font-size: 1.2rem; }
+}
+@media (max-width: 380px) {
+  .topo { gap: .5rem; } .marca { font-size: 1.55rem; } .botao.pequeno { padding-inline: .8rem; font-size: .92rem; } .abre { padding-inline: .6rem; font-size: .95rem; }
+  .chamada .botao { padding-inline: .75rem; font-size: .95rem; }
+}
+@media (max-width: 800px) and (max-height: 700px) { .chamada h1 { font-size: 3.2rem; } .chamada { padding-bottom: 4.2rem; } .chamada p { margin: .7rem 0 .8rem; } }
