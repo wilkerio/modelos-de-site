@@ -68,6 +68,8 @@ function comeca() {
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
   const U = {}; for (const k of ["R", "T", "D", "G", "F", "S", "P", "I", "O"]) U[k] = gl.getUniformLocation(pr, k);
+  // papel sem foto: entra na bandeja enquanto a primeira foto ainda está baixando
+  const vazia = { t: gl.createTexture(), s: 1.5, vazia: true }; gl.bindTexture(gl.TEXTURE_2D, vazia.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
   const texturas = [];
   const pega = (i) => texturas[i] ||= new Promise((ok) => {
     const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = () => ok(null);
@@ -105,21 +107,20 @@ function comeca() {
     // aparelho lento: baixa a densidade em vez de travar
     if (ult && agora - ult > 34) { if (++lentos > 24 && escala > .6) { escala = Math.max(.6, escala * .75); lentos = 0; mede(); } } else lentos = Math.max(0, lentos - 1);
     ult = agora; T += dt; marca += dt;
-    if (fase === "entra" && marca > .7) { const antes = rev; rev = Math.min(1, rev + dt / 10); if (antes < 1 && rev >= 1) marca = 2; if (rev >= 1 && marca > 11) troca(); }
+    if (fase === "entra" && marca > .7) { const antes = rev; rev = Math.min(atual.vazia ? .06 : 1, rev + dt / 10); if (antes < 1 && rev >= 1) marca = 2; if (rev >= 1 && marca > 11) troca(); }
     if (Math.random() < dt * .35) onda(W * (.45 + Math.random() * .5), H * Math.random());
     conta(); desenha(); pedido = requestAnimationFrame(quadro);
   }
   const anda = () => { if (!pedido && vista) { ult = 0; pedido = requestAnimationFrame(quadro); } };
 
-  pega(0).then((t) => {
-    if (!t) return; atual = t; mede();
-    if (calmo) { rev = 1; marca = 9; T = 2; desenha(); conta(); tela.classList.add("pronto"); addEventListener("resize", () => { mede(); desenha(); }); return; }
-    tela.classList.add("pronto"); outra.hidden = false; outra.addEventListener("click", troca); pega(1);
-    let ux = 0, uy = 0;
-    secao.addEventListener("pointermove", (e) => { const b = secao.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, d = Math.hypot(x - ux, y - uy); if (d < 46) return; ux = x; uy = y; onda(x, y); if (fase === "entra" && marca > .7 && rev < 1) rev = Math.min(1, rev + .008); }, { passive: true });
-    secao.addEventListener("pointerdown", (e) => { const b = secao.getBoundingClientRect(); onda(e.clientX - b.left, e.clientY - b.top); }, { passive: true });
-    new IntersectionObserver(([e]) => { vista = e.isIntersecting; anda(); }).observe(secao);
-    addEventListener("resize", mede); anda();
-  });
+  const primeira = pega(0);
+  if (calmo) { primeira.then((n) => { if (!n) return; atual = n; mede(); rev = 1; marca = 9; T = 2; desenha(); conta(); tela.classList.add("pronto"); addEventListener("resize", () => { mede(); desenha(); }); }); return; }
+  atual = vazia; mede(); tela.classList.add("pronto"); outra.hidden = false; outra.addEventListener("click", troca);
+  primeira.then((n) => { if (n && atual.vazia) atual = n; pega(1); });
+  let ux = 0, uy = 0;
+  secao.addEventListener("pointermove", (e) => { const b = secao.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, d = Math.hypot(x - ux, y - uy); if (d < 46) return; ux = x; uy = y; onda(x, y); if (fase === "entra" && marca > .7 && rev < 1 && !atual.vazia) rev = Math.min(1, rev + .008); }, { passive: true });
+  secao.addEventListener("pointerdown", (e) => { const b = secao.getBoundingClientRect(); onda(e.clientX - b.left, e.clientY - b.top); }, { passive: true });
+  new IntersectionObserver(([e]) => { vista = e.isIntersecting; anda(); }).observe(secao);
+  addEventListener("resize", mede); anda();
 }
 comeca();
