@@ -14,10 +14,12 @@
 <link rel="stylesheet" href="css/bandeja.css">
 <link rel="stylesheet" href="css/banhos.css">
 <link rel="stylesheet" href="css/mesa.css">
+<link rel="stylesheet" href="css/pedido.css">
 <script type="module" src="js/principal.js"></script>
 <script type="module" src="js/bandeja.js"></script>
 <script type="module" src="js/banhos.js"></script>
 <script type="module" src="js/mesa.js"></script>
+<script type="module" src="js/pedido.js"></script>
 </head>
 <body>
 <a class="pula" href="#banhos">Ir para o conteúdo</a>
@@ -88,12 +90,51 @@
       <h2>O negativo mostra tudo ao contrário.</h2>
       <p>Na mesa de luz, a lupa encontra a foto boa antes de gastar papel. <span class="so-lupa">Arraste a lupa pelos negativos.</span></p>
     </div>
-    <div class="filme" data-borda="VINTE GRAUS 400"><figure><img src="https://images.unsplash.com/35/hKViPxgDRGuiGns6wv5S_IMG_5317.jpeg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: pessoa com um baixo elétrico no deserto"><figcaption>11</figcaption></figure><figure><img src="https://images.unsplash.com/7/a-long-walk.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: píer com trilhos sobre o mar"><figcaption>12</figcaption></figure></div>
-    <div class="filme" data-borda="VINTE GRAUS 400"><figure><img src="https://images.unsplash.com/27/hailo-street.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: alameda coberta por árvores altas"><figcaption>13</figcaption></figure><figure><img src="https://images.unsplash.com/20/bw-room.JPG?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: sala com janelas grandes e uma luminária"><figcaption>14</figcaption></figure></div>
-    <div class="filme" data-borda="VINTE GRAUS 400"><figure><img src="https://images.unsplash.com/5/pier.JPG?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: píer entrando na água"><figcaption>15</figcaption></figure><figure><img src="https://images.unsplash.com/35/4fjHtYHdRlSemICxjjBu_IMG_8424.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: pessoa parada sob uma estrutura metálica"><figcaption>16</figcaption></figure></div>
+    <div class="filme"><figure><img src="https://images.unsplash.com/35/hKViPxgDRGuiGns6wv5S_IMG_5317.jpeg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: pessoa com um baixo elétrico no deserto"></figure><figure><img src="https://images.unsplash.com/7/a-long-walk.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: píer com trilhos sobre o mar"></figure></div>
+    <div class="filme"><figure><img src="https://images.unsplash.com/27/hailo-street.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: alameda coberta por árvores altas"></figure><figure><img src="https://images.unsplash.com/20/bw-room.JPG?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: sala com janelas grandes e uma luminária"></figure></div>
+    <div class="filme"><figure><img src="https://images.unsplash.com/5/pier.JPG?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: píer entrando na água"></figure><figure><img src="https://images.unsplash.com/35/4fjHtYHdRlSemICxjjBu_IMG_8424.jpg?w=700&amp;q=70&amp;auto=format&amp;fit=crop" width="700" height="467" loading="lazy" alt="Negativo: pessoa parada sob uma estrutura metálica"></figure></div>
     <div class="lupa" aria-hidden="true" hidden><div class="dentro"></div></div>
   </div>
 </section>
-</main>
+<section class="tira" id="tira" data-claro="nao">
+  <div class="tira-topo">
+    <h2>Quantos segundos de luz?</h2>
+    <p>Antes da cópia final sai uma tira de teste: a mesma foto com cinco tempos. Toque num tempo para expor a folha inteira.</p>
+  </div>
+  <div class="folha">
+    <img src="https://images.unsplash.com/5/pier.JPG?w=1600&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/5/pier.JPG?w=900&amp;q=70&amp;auto=format&amp;fit=crop 900w, https://images.unsplash.com/5/pier.JPG?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Píer de madeira comprido entrando na água, em preto e branco">
+    <div class="faixas"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+    <div class="tempos" role="group" aria-label="Tempo de exposição">
+      <button type="button" aria-pressed="false" data-s="2"><b>2</b> s</button>
+      <button type="button" aria-pressed="false" data-s="4"><b>4</b> s</button>
+      <button type="button" aria-pressed="false" data-s="8"><b>8</b> s</button>
+      <button type="button" aria-pressed="false" data-s="16"><b>16</b> s</button>
+      <button type="button" aria-pressed="false" data-s="32"><b>32</b> s</button>
+    </div>
+  <div class="veredito"><p aria-live="polite">Cada faixa recebeu o dobro de luz da anterior. A do meio costuma ganhar.</p><button class="botao vazado volta" type="button" hidden>Ver as cinco faixas</button></div>
+</section>
+
+<section class="pedido" id="pedido" data-claro="nao">
+  <div class="pedido-fala">
+    <h2>Preencha o envelope do seu filme.</h2>
+    <p>Marque o que tem no rolo e o que você quer receber. O envelope vira uma mensagem pronta no WhatsApp.</p>
+  </div>
+  <div class="envelope">
+    <div class="aba"><span>Vinte Graus</span><span class="n">1 rolo</span></div>
+    <fieldset><legend>Filme</legend><button type="button" data-g="formato" aria-pressed="true">35 mm</button><button type="button" data-g="formato" aria-pressed="false">120</button></fieldset>
+    <fieldset><legend>Cor</legend><button type="button" data-g="cor" aria-pressed="true">Preto e branco</button><button type="button" data-g="cor" aria-pressed="false">Colorido</button></fieldset>
+    <fieldset><legend>Rolos</legend><div class="conta"><button type="button" data-mais="-1" aria-label="Tirar um rolo">−</button><output>1</output><button type="button" data-mais="1" aria-label="Somar um rolo">+</button></div></fieldset>
+    <fieldset><legend>Quero</legend><button type="button" data-s="revelar" aria-pressed="true">Revelar</button><button type="button" data-s="digitalizar" aria-pressed="true">Digitalizar</button><button type="button" data-s="folha de contato" aria-pressed="false">Folha de contato</button><button type="button" data-s="ampliar em papel" aria-pressed="false">Ampliar em papel</button></fieldset>
+    <p class="resumo" aria-live="polite"></p>
+    <a class="botao envia" href="https://wa.me/5561992495005?text=Quero%20um%20site%20no%20estilo%20do%20Vinte%20Graus" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <p class="aviso">Este é um modelo demonstrativo: a mensagem chega na Wilker Digital, que cria o site.</p>
+  </div>
+</section></main>
+
+<footer class="rodape">
+  <p><strong>Modelo demonstrativo criado pela <a href="https://wilkerdigital.com.br/">Wilker Digital</a>. Marca e textos inventados.</strong></p>
+  <p>Fotos do quarto escuro: Annushka Ahuja e Ron Lach, no Pexels. Fotos em preto e branco: Unsplash.</p>
+</footer>
 </body>
 </html>

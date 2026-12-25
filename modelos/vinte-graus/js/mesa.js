@@ -3,14 +3,14 @@ const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Interruptor da luz branca.
 const luz = document.querySelector(".luz"), chave = luz.querySelector(".chave");
 const acende = (v) => { luz.classList.toggle("acesa", v); chave.setAttribute("aria-pressed", v); chave.lastElementChild.textContent = v ? "Apagar" : "Acender"; luz.dataset.claro = v ? "" : "nao"; dispatchEvent(new Event("luz")); };
-luz.classList.add("vivo"); let mexeu = false;
+luz.classList.add("pronta"); let mexeu = false;
 chave.addEventListener("click", () => { mexeu = true; acende(!luz.classList.contains("acesa")); });
 if (calmo) acende(true);
 else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => mexeu || acende(true), 1300); } }, { threshold: .55 }).observe(luz);
 
 // Lupa: uma cópia positiva das tiras, ampliada, vista só dentro do círculo.
 const negs = document.querySelector(".negs"), lupa = negs.querySelector(".lupa"), dentro = lupa.firstElementChild, tiras = [...negs.querySelectorAll(":scope > .filme")], Z = 1.9;
-const copias = tiras.map((t) => { const c = t.cloneNode(true); c.querySelectorAll("img").forEach((i) => { i.alt = ""; }); c.querySelectorAll("figcaption").forEach((f) => f.remove()); dentro.append(c); return c; });
+const copias = tiras.map((t) => { const c = t.cloneNode(true); c.querySelectorAll("img").forEach((i) => { i.alt = ""; }); dentro.append(c); return c; });
 lupa.hidden = false; negs.classList.add("com-lupa");
 const volta = [0, 1, 5, 4, 3, 2, 3, 4, 5, 1]; // caminho que não passa por cima do texto
 let pontos = [], raio = 0, x = 0, y = 0, ax = 0, ay = 0, solta = 0, visivel = false, pedido = 0;
