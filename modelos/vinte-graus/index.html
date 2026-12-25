@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vinte Graus, laboratório de fotografia analógica</title>
+<meta name="description" content="Laboratório que revela, amplia e digitaliza filme 35 mm e 120 na mão. Veja uma foto nascer na bandeja e monte o envio do seu rolo.">
+<meta name="theme-color" content="#0b0202">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500..900&amp;family=Schibsted+Grotesk:wght@400..700&amp;family=Martian+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/bandeja.css">
+<script type="module" src="js/principal.js"></script>
+<script type="module" src="js/bandeja.js"></script>
+</head>
+<body>
+<a class="pula" href="#banhos">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Vinte Graus</a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#banhos">Os banhos</a>
+    <a href="#mesa">Mesa de luz</a>
+    <a href="#tira">Tira de teste</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="botao pequeno" href="#pedido">Mandar filme</a>
+  <button class="abre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+<section class="bandeja" id="inicio">
+  <div class="papel-fixo"><img src="https://images.unsplash.com/7/a-long-walk.jpg?w=1400&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/7/a-long-walk.jpg?w=900&amp;q=70&amp;auto=format&amp;fit=crop 900w, https://images.unsplash.com/7/a-long-walk.jpg?w=1400&amp;q=70&amp;auto=format&amp;fit=crop 1400w" sizes="(max-width: 800px) 100vw, 60vw" width="1400" height="933" crossorigin="anonymous" alt="Píer de madeira com trilhos avançando sobre o mar, em preto e branco"></div>
+  <canvas class="liquido" aria-hidden="true"></canvas>
+  <div class="chamada">
+    <h1>Sua foto ainda está no escuro.</h1>
+    <p>A Vinte Graus revela, amplia e digitaliza filme 35&nbsp;mm e 120. Um rolo por vez, na mão, com o revelador a 20&nbsp;°C.</p>
+    <div class="acoes">
+      <a class="botao" href="#pedido">Mandar meu filme</a>
+      <button class="botao vazado outra-folha" type="button" hidden>Colocar outra folha</button>
+    </div>
+  </div>
+  <p class="dica">Passe o mouse no líquido: agitar a bandeja faz a foto surgir mais rápido.</p>
+  <p class="relogio" aria-hidden="true"><span>revelada</span><b>1:30</b></p>
+</section>
+</main>
+</body>
+</html>
