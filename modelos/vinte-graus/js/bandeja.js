@@ -26,13 +26,13 @@ void main(){
   float e = .006, h = agua(p); vec2 g = vec2(agua(p + vec2(e, 0.)) - h, agua(p + vec2(0., e)) - h) / e;
   // paredes da bandeja
   float beira = caixa(p - c*.5, c*.5 - F, .07), dentro = smoothstep(.004, -.004, beira + .055);
-  vec2 q = p + g * .0042 * dentro;
+  vec2 q = p + g * .0024 * dentro;
   // lâmpada que balança no alto
   vec2 l = vec2(c.x*.74 + sin(T*.5)*.05, c.y*.3 + cos(T*.37)*.03);
   float luz = .2 + .95 * exp(-dot(p - l, p - l) * (c.x > c.y ? .95 : 1.5));
   // fundo com canaletas
   float canal = smoothstep(.12, .0, abs(fract((q.x*.92 + q.y*.4) * 3.2) - .5));
-  float tom = .15 - canal*.055 + h*.018;
+  float tom = .27 - canal*.1 + h*.03;
   // folha de papel
   float cs = cos(G), sn = sin(G); vec2 v = q - P.xy; v = vec2(cs*v.x + sn*v.y, -sn*v.x + cs*v.y);
   float folha = caixa(v, P.zw, .004), sombra = caixa(v - vec2(-.012, .03), P.zw, .02);
@@ -85,7 +85,7 @@ function comeca() {
   function desenha() {
     const m = Math.min(W, H), cel = W <= 800, c = [W / m, H / m];
     // onde fica o papel: à direita no computador, no alto no celular
-    let hw = cel ? .5 : Math.min(c[0] * .285, .54), hh = hw / 1.42; let x = cel ? .53 : c[0] * .685, y = cel ? c[1] * .305 : .5, giro = cel ? -.075 : -.1;
+    let hw = cel ? .49 : Math.min(c[0] * .285, .54), hh = hw / 1.42; let x = cel ? .53 : c[0] * .695, y = cel ? c[1] * .272 : .5, giro = cel ? -.075 : -.1;
     const s = Math.min(1, marca / 1.3), suave = 1 - Math.pow(1 - s, 3);
     if (fase === "entra") { x += (1 - suave) * .5; y += (1 - suave) * -1.25; giro += (1 - suave) * .5; }
     if (fase === "sai") { const k = s * s; x += k * 1.5; y += k * .3; giro += k * .4; }

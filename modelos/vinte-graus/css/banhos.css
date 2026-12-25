@@ -1,0 +1,37 @@
+/* Os quatro banhos. Sem animação é uma lista; com animação, cada foto sobe como líquido sobre a anterior. */
+.banhos { background: var(--escuro); }
+.palco { padding: 6rem var(--borda); }
+.palco h2 { max-width: 12ch; margin-bottom: 3rem; }
+.palco ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.4rem; }
+.palco img { width: 100%; height: 100%; object-fit: cover; }
+.palco figure { aspect-ratio: 2 / 3; overflow: hidden; background: #3b0503; }
+.passo strong { display: block; font: 900 5rem/.8 var(--titulo); letter-spacing: -.05em; color: var(--verm); margin: 1.2rem 0 1rem; font-variant-numeric: tabular-nums; }
+.passo h3 { font-size: 2.2rem; }
+.passo p { margin-top: .7rem; max-width: 27rem; }
+.nota { margin-top: 2rem; font-size: .92rem; opacity: .8; }
+
+.banhos.vivo { height: 440vh; }
+.vivo .palco { position: sticky; top: 0; height: 100svh; padding: 0; overflow: clip; }
+.vivo h2 { position: absolute; z-index: 3; left: var(--borda); top: 6.4rem; margin: 0; font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: .84; }
+.vivo ol { display: block; }
+.vivo figure { position: absolute; inset: 0 0 0 48vw; aspect-ratio: auto; will-change: clip-path; }
+.vivo .passo { position: absolute; left: var(--borda); bottom: 6.5rem; width: 38vw; visibility: hidden; opacity: 0; transform: translateY(1.5rem); transition: opacity .3s, transform .4s, visibility 0s .3s; }
+.vivo .ativo .passo { visibility: visible; opacity: 1; transform: none; transition: opacity .45s .15s, transform .6s .15s, visibility 0s; }
+.vivo .passo strong { font-size: clamp(7rem, 17.5vw, 18rem); line-height: .66; margin: 0 0 3.2rem -.04em; }
+.vivo .passo h3 { font-size: clamp(2.6rem, 4vw, 3.8rem); }
+.vivo .passo p { font-size: 1.14rem; min-height: 4.6em; }
+.vivo .nota { position: absolute; left: var(--borda); bottom: 2rem; margin: 0; }
+
+@media (max-width: 800px) {
+  .palco ol { grid-template-columns: 1fr 1fr; }
+  .passo strong { font-size: 3.6rem; }
+  .banhos.vivo { height: 380vh; }
+  .vivo figure { inset: 0 0 43% 0; }
+  .vivo h2 { top: 4.6rem; max-width: none; right: var(--borda); font-size: 2.3rem; text-shadow: 0 0 1.4rem #1a0302, 0 0 .5rem #1a0302; }
+  .vivo .passo { width: auto; right: var(--borda); bottom: 3.4rem; }
+  .vivo .passo strong { font-size: 7.4rem; margin-bottom: 1.7rem; }
+  .vivo .passo h3 { font-size: 2.3rem; }
+  .vivo .passo p { font-size: 1.02rem; margin-top: .4rem; }
+  .vivo .nota { bottom: 1rem; font-size: .82rem; }
+}
+@media (max-width: 400px) or (max-height: 700px) { .vivo .passo strong { font-size: 6rem; } }

@@ -40,7 +40,7 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
 .papel-fixo img { width: 100%; filter: grayscale(1) contrast(1.1); }
 .papel-fixo::after { content: ""; position: absolute; inset: 0; background: #ff4a2c; mix-blend-mode: multiply; }
 .chamada { width: min(41vw, 41rem); margin-left: var(--borda); padding: 6rem 0 5rem; }
-.chamada h1 { font-size: clamp(4rem, 9.2vw, 9.6rem); font-weight: 900; line-height: .74; }
+.chamada h1 { font-size: clamp(3.8rem, 8.7vw, 9.2rem); font-weight: 900; line-height: .74; }
 .chamada p { max-width: 27rem; margin: 2.2rem 0 1.8rem; font-size: 1.16rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
 
@@ -53,9 +53,11 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
   .menu a { font: 800 2.3rem/1 var(--titulo); padding: .7rem 0; }
   .bandeja { align-items: flex-end; }
   .papel-fixo { width: 96vw; right: -4vw; top: 30%; border-width: 4vw; }
-  .chamada { width: auto; margin: 0 var(--borda); padding: 0 0 5.6rem; }
-  .chamada h1 { font-size: clamp(3.7rem, 18.5vw, 6rem); }
-  .chamada p { margin: 1.2rem 0 1.2rem; font-size: 1.04rem; }
+  .chamada { width: auto; margin: 0 var(--borda); padding: 0 0 5.2rem; }
+  .chamada h1 { font-size: clamp(3.4rem, 17.4vw, 6rem); }
+  .chamada p { margin: 1rem 0 1.1rem; font-size: 1.02rem; line-height: 1.42; }
+  .chamada .botao { padding-inline: 1rem; min-height: 3.1rem; font-size: 1rem; }
+  .acoes { gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
