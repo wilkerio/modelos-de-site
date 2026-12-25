@@ -1,6 +1,6 @@
 // Tira de teste: as faixas recebem luz uma por uma; tocar num tempo expõe a folha inteira.
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const folha = document.querySelector(".folha"), faixas = [...folha.querySelectorAll(".faixas i")], tempos = [...folha.querySelectorAll("button")], fala = document.querySelector(".veredito p"), volta = document.querySelector(".volta"), inicio = fala.textContent;
+const folha = document.querySelector(".folha"), faixas = [...folha.querySelectorAll(".faixas i")], tempos = [...document.querySelectorAll(".tempos button")], fala = document.querySelector(".veredito p"), volta = document.querySelector(".volta"), inicio = fala.textContent;
 const LUZ = ["brightness(2.3) contrast(.62)", "brightness(1.5) contrast(.86)", "brightness(1.02) contrast(1.12)", "brightness(.55) contrast(1.12)", "brightness(.2) contrast(1.1)"];
 const DIZ = ["2 segundos: quase papel branco. O píer mal apareceu.", "4 segundos: dá para ver, mas falta preto. Fica com cara de neblina.", "8 segundos: preto de verdade e céu com nuvem. É este.", "16 segundos: pesado. A água começou a sumir.", "32 segundos: passou muito. Só restou a silhueta."];
 const expoe = (i) => { faixas.forEach((f, k) => f.style.setProperty("--f", LUZ[i < 0 ? k : i])); tempos.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); fala.textContent = i < 0 ? inicio : DIZ[i]; volta.hidden = i < 0; };

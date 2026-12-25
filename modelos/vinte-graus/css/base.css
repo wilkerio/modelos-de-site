@@ -28,8 +28,8 @@ h2 { font-size: clamp(3.3rem, 7.6vw, 7.4rem); }
 .botao.pequeno { min-height: 2.7rem; padding: .3rem 1.1rem .4rem; font-size: .98rem; white-space: nowrap; }
 
 .topo { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 2rem; padding: 1rem var(--borda); color: var(--salmao); transition: color .4s, background .4s; }
-.topo.solto { background: rgba(11, 2, 2, .88); }
-.topo.claro { color: var(--tinta); background: rgba(241, 244, 245, .94); }
+.topo.solto { background: rgba(11, 2, 2, .96); }
+.topo.claro { color: var(--tinta); background: rgba(241, 244, 245, .97); }
 .marca { font: 900 1.9rem/1 var(--titulo); letter-spacing: -.04em; text-decoration: none; margin-right: auto; white-space: nowrap; padding-bottom: .25rem; }
 .menu { display: flex; gap: 1.8rem; }
 .menu a { white-space: nowrap; text-decoration: none; padding: .7rem 0; border-bottom: 2px solid transparent; }
