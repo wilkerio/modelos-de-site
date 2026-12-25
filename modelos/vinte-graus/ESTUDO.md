@@ -42,6 +42,5 @@ Nada de texto, preço, número ou foto dos laboratórios estudados. Nenhuma marc
 | Tira de teste | images.unsplash.com/5/pier.JPG | Christopher Sardegna | https://unsplash.com/photos/uDUiRS8YroY | Tons médios, onde o tempo de luz faz mais diferença |
 | Banho 1 | images.pexels.com/photos/8114195 | Annushka Ahuja | https://www.pexels.com/photo/close-up-of-pictures-developing-in-a-darkroom-8114195/ | Pinça tirando a cópia do líquido |
 | Banho 2 | images.pexels.com/photos/8114084 | Annushka Ahuja | https://www.pexels.com/photo/wet-photograph-in-darkroom-tray-8114084/ | Cópia molhada, mesma luz |
-| Banho 3 | images.pexels.com/photos/8114067 | Annushka Ahuja | https://www.pexels.com/photo/photograph-developing-in-a-darkroom-8114067/ | Bandejas em fila |
+| Banho 3 e dúvidas | images.pexels.com/photos/8114067 | Annushka Ahuja | https://www.pexels.com/photo/photograph-developing-in-a-darkroom-8114067/ | Bandejas em fila |
 | Banho 4 | images.pexels.com/photos/8114057 | Annushka Ahuja | https://www.pexels.com/photo/photographs-in-darkroom-8114057/ | Cópias na água, embaixo da torneira |
-| Dúvidas | images.pexels.com/photos/10273415 | Ron Lach | https://www.pexels.com/photo/sections-of-camera-films-hanging-in-red-room-10273415/ | Filme secando no varal |

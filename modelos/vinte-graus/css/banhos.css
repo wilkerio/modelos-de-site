@@ -10,7 +10,7 @@
 .passo p { margin-top: .7rem; max-width: 27rem; }
 .nota { margin-top: 2rem; font-size: .92rem; opacity: .8; }
 
-.banhos.vivo { height: 440vh; }
+.banhos.vivo { height: 375vh; }
 .vivo .palco { position: sticky; top: 0; height: 100svh; padding: 0; overflow: clip; }
 .vivo h2 { position: absolute; z-index: 3; left: var(--borda); top: 6.4rem; margin: 0; font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: .84; }
 .vivo ol { display: block; }
@@ -25,7 +25,7 @@
 @media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
   .palco ol { grid-template-columns: 1fr 1fr; }
   .passo strong { font-size: 3.6rem; }
-  .banhos.vivo { height: 380vh; }
+  .banhos.vivo { height: 325vh; }
   .vivo figure { inset: 0 0 43% 0; }
   .vivo h2 { top: 5.2rem; max-width: none; right: var(--borda); font-size: 2.3rem; text-shadow: 0 0 1.4rem #1a0302, 0 0 .5rem #1a0302; }
   .vivo .passo { width: auto; right: var(--borda); bottom: 3.4rem; }
