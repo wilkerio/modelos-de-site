@@ -1,0 +1,46 @@
+/* Interruptor: a foto fixada sai do vermelho e ganha luz branca. */
+.luz { position: relative; height: 112svh; min-height: 38rem; overflow: clip; background: #cdd2d3; color: var(--tinta); isolation: isolate; }
+.luz > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; z-index: -2; filter: grayscale(1) contrast(1.05); }
+.vermelha { position: absolute; inset: 0; z-index: -1; background: #ff3a1c; mix-blend-mode: multiply; opacity: 0; }
+.luz.vivo:not(.acesa) .vermelha { opacity: 1; }
+.luz.acesa .vermelha { animation: acende .9s linear both; }
+@keyframes acende { 0% { opacity: 1; } 12% { opacity: .5; } 26% { opacity: .82; } 60%, 100% { opacity: 0; } }
+.frente { padding: 7.5rem var(--borda) 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.frente h2 { max-width: 9ch; font-weight: 900; font-size: clamp(3.6rem, 9vw, 9.4rem); line-height: .74; }
+.chave { flex: none; width: 7.4rem; padding: .8rem .8rem .7rem; border: 0; border-radius: 9px; background: #fbfcfc; color: var(--tinta); box-shadow: 0 1px 0 #fff inset, 0 10px 26px rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .4); font-weight: 700; }
+.chave i { display: block; height: 7.6rem; border-radius: 5px; background: linear-gradient(#c3c8ca, #eef1f2 50%, #fff 51%, #e4e8e9); box-shadow: 0 0 0 1px #b4babc, 0 7px 8px -3px rgba(0, 0, 0, .4); transition: transform .12s; transform-origin: 50% 50%; }
+.acesa .chave i { background: linear-gradient(#e4e8e9, #fff 49%, #eef1f2 50%, #c3c8ca); box-shadow: 0 0 0 1px #b4babc, 0 -6px 8px -3px rgba(0, 0, 0, .3); }
+.chave span { display: block; margin-top: .55rem; }
+.luz:not(.vivo) .chave { display: none; }
+
+/* Mesa de luz: tiras de negativo e a lupa que mostra o positivo. */
+.mesa { background: var(--mesa); color: var(--tinta); overflow: clip; }
+.negs { position: relative; padding: 9rem var(--borda) 9rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3.4rem 3vw; align-items: center; touch-action: pan-y; }
+.negs h2 { font-size: clamp(3.3rem, 6.6vw, 6.6rem); }
+.fala p { max-width: 27rem; margin-top: 1.8rem; font-size: 1.16rem; }
+.negs:not(.com-lupa) .so-lupa { display: none; }
+.filme { position: relative; display: flex; gap: .7vw; padding: 2.9vw .7vw; background: #55595d; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); transform: rotate(var(--giro, 0deg)); }
+.filme::before, .filme::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5vw; background: url(../img/furo.svg) 0 50% / 1.5vw 1.5vw repeat-x; }
+.filme::before { top: .95vw; } .filme::after { bottom: .95vw; }
+.filme:nth-of-type(2) { --giro: 1.6deg; } .filme:nth-of-type(3) { --giro: -1.2deg; } .filme:nth-of-type(4) { --giro: .8deg; margin-top: 2.5vw; }
+.filme figure { flex: 1; position: relative; }
+.filme img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) invert(1) brightness(1.04) contrast(.86); }
+.filme figcaption { position: absolute; left: 0; bottom: calc(100% + 2vw); font: 500 .74rem/1 var(--filme); color: #fff; opacity: 0; }
+.lupa { position: absolute; left: 0; top: 0; width: var(--l); height: var(--l); --l: clamp(11rem, 27vw, 25rem); border-radius: 50%; overflow: hidden; background: #fff; pointer-events: none; will-change: transform; box-shadow: 0 0 0 .75rem #101112, 0 0 0 .85rem #55595d, 0 2.2rem 3rem rgba(0, 0, 0, .42), 0 .8rem 1rem rgba(0, 0, 0, .3); }
+.lupa::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 2.4rem rgba(0, 0, 0, .5); background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, .28), transparent 34%); }
+.dentro { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dentro .filme { position: absolute; margin: 0; background: #1a1b1d; }
+.dentro .filme img { filter: grayscale(1) contrast(1.06); }
+
+@media (max-width: 800px) {
+  .luz { height: 100svh; }
+  .luz > img { object-position: 46% 100%; }
+  .frente { padding-top: 5.6rem; }
+  .frente h2 { font-size: clamp(3.3rem, 16vw, 5rem); max-width: 7ch; }
+  .chave { width: 5.6rem; padding: .6rem; font-size: .92rem; } .chave i { height: 5.4rem; }
+  .negs { grid-template-columns: 1fr; padding: 5.5rem 0 6rem; gap: 2rem; }
+  .fala { padding: 0 var(--borda) .6rem; }
+  .filme { gap: 1.4vw; padding: 6vw 1.4vw; margin-inline: -1vw !important; }
+  .filme:nth-of-type(4) { margin-top: 0; }
+  .filme::before, .filme::after { height: 3.2vw; background-size: 3.2vw 3.2vw; } .filme::before { top: 1.6vw; } .filme::after { bottom: 1.6vw; }
+}
