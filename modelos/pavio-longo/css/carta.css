@@ -33,6 +33,7 @@
 .lacre .selo { fill: #c4495c; }
 .fechada { rotate: -2.5deg; }
 .fechada .baixo { transform: rotateX(179.5deg); transition-delay: .1s; }
+.cima { z-index: 2; } .lacre { z-index: 3; }
 .fechada .cima { transform: rotateX(-179deg); transition-delay: .75s; }
 .fechada .lacre { opacity: 1; visibility: visible; transform: rotate(-7deg); transition: transform .38s cubic-bezier(.5, 0, .9, .5) 1.75s, opacity .12s 1.75s, visibility 0s 1.75s; }
 .fechada .meio p { visibility: hidden; transition: visibility 0s 1.5s; }

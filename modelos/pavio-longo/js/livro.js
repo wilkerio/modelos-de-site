@@ -89,16 +89,23 @@ export function livro() {
   addEventListener("load", () => carrega(folhas[1]), { once: true });
   if (document.readyState === "complete") carrega(folhas[1]);
 
-  let escala = Math.min(devicePixelRatio || 1, 1.5), larg = 0, alt = 0;
+  let escala = Math.min(devicePixelRatio || 1, 1.5), larg = 0, alt = 0, emPe = false;
   const mede = () => {
     larg = tela.clientWidth; alt = tela.clientHeight;
     tela.width = Math.round(larg * escala); tela.height = Math.round(alt * escala);
     gl.viewport(0, 0, tela.width, tela.height);
     gl.uniform2f(u.uTela, larg, alt);
     gl.uniform1f(u.uPontos, tela.width);
-    gl.uniform1f(u.uRetrato, larg / alt < 0.8 || larg <= 700 ? 1 : 0);
+    emPe = matchMedia("(max-width: 700px), (max-aspect-ratio: 4/5)").matches;
+    gl.uniform1f(u.uRetrato, emPe ? 1 : 0);
+    // em pé, o desenho termina um pouco antes do título
+    folhas.forEach((f) => {
+      const t = f.texto.firstElementChild.getBoundingClientRect().top - f.texto.getBoundingClientRect().top;
+      f.fim = Math.min(0.6, Math.max(0.3, t / alt - 0.075));
+    });
   };
   mede();
+  document.fonts.ready.then(() => { if (!caiu) mede(); });
   addEventListener("resize", () => { if (!caiu) mede(); });
 
   let visivel = true, antes = 0, lentos = 0, quadro = 0;
@@ -106,7 +113,7 @@ export function livro() {
     const s = n === "A" ? 0 : 1;
     gl.activeTexture(gl.TEXTURE0 + s);
     gl.bindTexture(gl.TEXTURE_2D, f?.tex || vazia);
-    gl.uniform4f(u["uEst" + n], f?.tex ? f.tinta : 0, f ? f.cor : 0, dive, f ? f.lado : -1);
+    gl.uniform4f(u["uEst" + n], f?.tex ? f.tinta : 0, f ? f.cor : 0, dive, f ? (emPe ? f.fim : f.lado) : -1);
     if (f) { gl.uniform4f(u["uFoto" + n], f.foco[0], f.foco[1], f.prop, f.nivel[2]); gl.uniform2f(u["uNivel" + n], f.nivel[0], f.nivel[1]); }
   };
 

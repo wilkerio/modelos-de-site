@@ -9,7 +9,7 @@ uniform sampler2D uA,uB,uRuido;
 uniform vec2 uTela;              // tamanho em px de CSS
 uniform float uPontos;            // largura em pontos de verdade
 uniform float uHora,uVira,uRetrato;
-uniform vec4 uEstA,uEstB;        // tinta, cor, mergulho, lado (-1 texto à esquerda, 1 à direita)
+uniform vec4 uEstA,uEstB;        // tinta, cor, mergulho, lado (-1 texto à esquerda, 1 à direita; em pé, onde o texto começa)
 uniform vec4 uFotoA,uFotoB;      // foco x, foco y, proporção da foto, neblina
 uniform vec2 uNivelA,uNivelB;    // claro e escuro da gravura
 
@@ -33,7 +33,7 @@ vec3 pagina(sampler2D foto,vec2 q,vec4 est,vec4 fo,vec2 nivel){
 
   // onde a foto mora na folha: ao lado do texto, ou em cima dele no celular
   float some=smoothstep(.75,1.,dv)*.16;
-  float d=uRetrato>.5 ? (.575*(1.-dv)+dv+some)-q.y
+  float d=uRetrato>.5 ? (lado*(1.-dv)+dv+some)-q.y
                       : (lado<0.? q.x-(.425*(1.-dv)-some) : (1.-.425*(1.-dv)+some)-q.x)*propor;
   float beira=min(min(q.x,1.-q.x)*propor,uRetrato>.5? q.y-.055 : min(q.y-.06,1.-q.y))+dv*.4-.025;
   d=min(d,beira)+ruga;

@@ -62,9 +62,9 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 footer { background: var(--cera-2); color: var(--folha-3); padding: 22px var(--borda); text-align: center; font-size: 1.02rem; }
 
 @media (max-width: 760px) {
-  .vela { grid-template-columns: 1fr; padding-top: 88px; gap: 40px; min-height: 0; }
+  .vela { grid-template-columns: 1fr; padding-top: 88px; gap: 0; min-height: 0; }
   .vela-texto { padding-bottom: 20px; }
-  .castical { width: min(70vw, 270px); padding-top: 40px; }
+  .castical { width: min(70vw, 270px); }
   .noite, .duvidas { grid-template-columns: 1fr; }
   .noite figure { min-height: 54svh; }
   .noite-texto { padding: 56px var(--borda); }
