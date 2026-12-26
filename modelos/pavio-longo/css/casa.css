@@ -62,9 +62,17 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 footer { background: var(--cera-2); color: var(--folha-3); padding: 22px var(--borda); text-align: center; font-size: 1.02rem; }
 
 @media (max-width: 760px) {
-  .vela { grid-template-columns: 1fr; padding-top: 88px; gap: 0; min-height: 0; }
-  .vela-texto { padding-bottom: 20px; }
-  .castical { width: min(70vw, 270px); }
+  /* a vela fica ao lado da resposta, para ver a cera descer enquanto o dedo anda */
+  .vela { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(4, auto) 1fr auto; padding-top: 88px; gap: 0 14px; min-height: 0; }
+  .vela-texto { display: contents; }
+  .vela-texto > * { grid-column: 1 / -1; }
+  .vela-texto > h2 { margin-bottom: 20px; }
+  .vela label { margin: 26px 0 16px; }
+  .vela .indica { grid-column: 1; grid-template-columns: 1fr; align-content: center; gap: 16px; padding-top: 18px; min-height: 14.4em; }
+  .vela .nota { grid-column: 1; grid-row: 6; padding: 18px 0 40px; }
+  .castical svg { width: 118%; margin-left: -18%; }
+  #marcas text { font-size: 33px; }
+  .castical { grid-column: 2; grid-row: 5 / 7; width: 100%; padding: 26px 0 30px; }
   .noite, .duvidas { grid-template-columns: 1fr; }
   .noite figure { min-height: 54svh; }
   .noite-texto { padding: 56px var(--borda); }

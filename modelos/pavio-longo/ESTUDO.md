@@ -39,3 +39,10 @@ Todas são fotos de verdade, da licença gratuita do Unsplash, conferidas na pá
 | Dúvidas | Lanterna com vela e livros | Diana Parkhouse | https://unsplash.com/photos/7H9qvU5GBrw | Vela com vidro em volta, perto de livro |
 
 A vela que mede a leitura, a carta e o lacre são desenhos próprios em SVG e CSS.
+
+## Como funciona
+
+- **A folha** (`js/tinta.js` e `js/livro.js`): um só desenho em WebGL2, sem biblioteca. A rolagem controla a tinta, a cor, a entrada na cena e a dobra da página. Em aparelho lento, ele usa menos pontos na tela.
+- **A vela** (`js/vela.js`): cada hora escolhida gasta um pedaço da cera, a 40 páginas por hora.
+- **O convite** (`js/carta.js`): o nome aparece à tinta, a carta dobra e recebe o lacre. Nada é enviado nem guardado.
+- **Sem movimento ou sem WebGL**: as cenas viram páginas paradas, com as mesmas fotos e todos os textos.

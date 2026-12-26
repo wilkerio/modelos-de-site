@@ -38,9 +38,13 @@ export function vela() {
     q("fogo").setAttribute("transform", `translate(0 ${y - 2})`);
     document.querySelectorAll("#marcas g").forEach((g) => g.classList.toggle("passou", +g.dataset.h <= h + 0.02));
   };
-  const queima = () => {
+  let antes = 0;
+  const acende = () => { if (!quadro) { antes = performance.now(); quadro = requestAnimationFrame(queima); } };
+  const queima = (agora) => {
     quadro = 0;
-    atual += (alvo - atual) * 0.13;
+    // mesma velocidade em aparelho rápido ou lento
+    atual += (alvo - atual) * (1 - Math.exp(-Math.max(0, agora - antes) / 120));
+    antes = agora;
     if (Math.abs(alvo - atual) < 0.01) atual = alvo;
     desenha(atual);
     if (atual !== alvo) quadro = requestAnimationFrame(queima);
@@ -53,7 +57,7 @@ export function vela() {
     barra.style.setProperty("--ate", ((h - 1) / (HORAS - 1)) * 100 + "%");
     barra.setAttribute("aria-valuetext", h === 1 ? "1 hora" : `${h} horas`);
     alvo = h;
-    if (calmo) { atual = h; desenha(h); } else quadro ||= requestAnimationFrame(queima);
+    if (calmo) { atual = h; desenha(h); } else acende();
   };
   desenha(calmo ? 3 : 0);
   barra.addEventListener("input", muda);
