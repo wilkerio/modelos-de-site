@@ -1,0 +1,36 @@
+.abertura{min-height:max(100svh,600px);display:flex;align-items:flex-end;background:var(--noite)}
+.abertura .luz::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07171feb 0,#07171fb8 30%,#07171f00 58%),linear-gradient(0deg,#07171f99,#07171f00 30%)}
+#fio-topo{top:58px;height:340px}
+#luz-casa img{object-position:40% 70%}
+.chamada{position:relative;z-index:3;padding:0 var(--lado) clamp(36px,7vh,76px);max-width:min(54vw,860px)}
+.chamada p{max-width:34ch;margin:22px 0 28px;font-size:1.2rem}
+.acoes{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.interruptor{display:flex;align-items:center;gap:14px;padding:0;background:none;border:0;cursor:pointer;font-weight:600;text-align:left}
+.interruptor b{min-width:8.6em;font-weight:600}
+.tecla{width:58px;height:78px;padding:9px;border-radius:9px;background:#f3ead9;box-shadow:0 8px 20px #0007,inset 0 0 0 1px #fff9}
+.tecla i{display:block;height:100%;border-radius:5px;background:linear-gradient(#fffaf0 0 48%,#cfc4ae 52% 100%);box-shadow:0 0 0 1px #0b223033;transition:transform .15s}
+[aria-checked=true] .tecla i{transform:rotate(180deg)}
+
+.escolha{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;background:#151f20}
+.escolha .luz{right:auto;width:68%}
+.escolha .luz::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151f2000 62%,#151f20)}
+.painel{position:relative;z-index:3;width:min(46vw,640px);padding:90px var(--lado) 90px 0;display:grid;gap:26px}
+.painel h2{margin-bottom:8px}
+.conselho{min-height:3.2em;max-width:42ch;font-size:1.12rem}
+
+@media (max-width:820px){
+  .abertura{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100svh}
+  .abertura .luz{top:34svh}
+  .abertura .luz::after{background:linear-gradient(180deg,#0b2230 0,#0b223000 22%,#07171f00 62%,#07171fe6)}
+  #fio-topo{top:50px;height:170px}
+  .chamada{max-width:none;padding:146px 20px 24px;flex:1;display:flex;flex-direction:column}
+  .chamada h1{font-size:clamp(2.6rem,12.4vw,4.4rem)}
+  .chamada p{margin:14px 0 auto;font-size:1.08rem}
+  .acoes{margin-top:40svh;justify-content:space-between;flex-wrap:nowrap;gap:12px}
+  .acoes .botao{padding:0 16px;text-align:center;line-height:1.15}
+  .interruptor b{min-width:0;width:4.4em;line-height:1.2}
+  .escolha{flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .escolha .luz{position:relative;width:100%;height:46svh}
+  .escolha .luz::after{background:linear-gradient(180deg,#151f2000 70%,#151f20)}
+  .painel{width:auto;padding:10px 20px 64px;gap:22px}
+}

@@ -1,0 +1,29 @@
+.calendario{background:#7fb6c1;color:#07212c}
+.calendario .palco{position:relative;min-height:100svh;display:flex;align-items:center}
+.calendario .luz{background:#7fb6c1;left:50%}
+.meses{position:relative;z-index:1;width:min(52vw,820px);padding:100px 0 60px var(--lado);transition:color .5s}
+.meses h2{max-width:13ch;margin-bottom:clamp(20px,4vh,44px)}
+.meses li{display:grid;grid-template-columns:8.6em 1fr;gap:18px;padding:15px 0;border-top:1.5px solid currentColor}
+.meses h3{font-size:1.15rem;font-weight:650;line-height:1.4}
+.meses .frase{margin-bottom:5px}
+.meses li div p:last-child{max-width:48ch}
+.vivo .calendario{height:330vh}
+.vivo .calendario .palco{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
+.vivo .calendario .luz{left:0}
+.vivo .calendario .luz img{opacity:0}
+.vivo .meses li div{display:grid;grid-template-rows:0fr;opacity:0;transition:opacity .4s}
+.vivo .meses li div{height:0;overflow:hidden}
+.vivo .meses li.agora div{height:auto;opacity:1}
+.vivo .meses li:not(.agora) h3{opacity:.92}
+.vivo .calendario.escuro .meses{color:var(--papel)}
+@media (max-width:820px){
+  .meses{width:auto;padding:80px 20px 28px;align-self:stretch;display:flex;flex-direction:column}
+  .meses h2{font-size:2.3rem}
+  .meses li{grid-template-columns:1fr;gap:4px;padding:11px 0}
+  .vivo .meses ol{margin-top:auto}
+  .calendario .luz{left:0;opacity:.35}
+  .vivo .calendario .luz{opacity:1}
+  .vivo .calendario .luz::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#a6cbd2 40%,#a6cbd200);transition:opacity .5s}
+  .vivo .calendario.escuro .luz::after{background:linear-gradient(0deg,#0b2230 40%,#0b223000)}
+}
+@media (max-height:720px) and (min-width:821px){.vivo .meses{padding-top:80px;padding-bottom:20px}.vivo .meses h2{font-size:clamp(2rem,3.6vw,3rem)}.meses li{padding:11px 0}}

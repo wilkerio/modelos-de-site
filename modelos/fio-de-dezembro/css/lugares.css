@@ -1,0 +1,23 @@
+.lugares .palco{position:relative}
+.lugares ol{display:grid;grid-template-columns:repeat(2,1fr)}
+.lugares li{position:relative;min-height:80svh;display:flex;align-items:flex-end}
+.lugares figure{position:absolute;inset:0}
+.legenda{position:relative;z-index:1;width:100%;padding:120px var(--lado) 44px;background:linear-gradient(0deg,#07171ff2 30%,#07171fb0 65%,#07171f00)}
+.legenda .frase{margin:10px 0 12px;color:var(--luz);transition:color .5s}
+.legenda p:last-child{max-width:46ch}
+#fio-lugares{top:0;height:0}
+.cena{display:none}
+#lugar-rua img{object-position:0 40%;transform:scale(1.25);transform-origin:0 40%}
+.lugares figure{overflow:hidden}
+
+.vivo .lugares{height:430vh}
+.vivo .lugares .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noite)}
+.vivo .lugares .cena{display:block}
+.vivo .lugares ol{display:block;height:100%}
+.vivo .lugares li{position:absolute;inset:0;min-height:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.vivo .lugares li.agora{opacity:1;visibility:visible}
+.vivo .com-cena figure{opacity:0}
+.vivo #fio-lugares{top:58px;height:380px}
+@media (min-width:821px){.vivo .legenda{padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:clamp(32px,6vw,110px);align-items:end}
+  .vivo .legenda h2{grid-row:1/3;font-size:clamp(3.4rem,7.6vw,8rem);line-height:.92}.vivo .legenda .frase{margin-top:0}}
+@media (max-width:820px){.lugares ol{grid-template-columns:1fr}.legenda{padding:110px 20px 34px}.legenda h2{font-size:2.9rem}.vivo #fio-lugares{height:200px;top:52px}}
