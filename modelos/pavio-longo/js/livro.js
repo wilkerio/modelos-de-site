@@ -122,7 +122,11 @@ export function livro() {
     if (caiu || !visivel) return;
     const passou = Math.min(0.25, (agora - antes) / 1000 || 0.016);
     // aparelho lento: menos pontos na tela, mesma cena
-    if (agora - antes > 34 && agora - antes < 400) { if (++lentos > 24 && escala > 0.7) { escala = Math.max(0.7, escala * 0.8); lentos = 0; mede(); } } else if (lentos) lentos--;
+    const demora = agora - antes, sofre = demora > 110, menor = sofre ? 0.4 : 0.7;
+    if (demora > 34 && demora < 3000) {
+      lentos += sofre ? 9 : 1;
+      if (lentos > 24 && escala > menor) { escala = Math.max(menor, escala * (sofre ? 0.6 : 0.8)); lentos = 0; mede(); }
+    } else if (lentos > 0) lentos--;
     antes = agora;
 
     const janela = innerHeight, onde = -caixa.getBoundingClientRect().top / janela;

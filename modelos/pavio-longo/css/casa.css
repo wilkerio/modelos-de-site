@@ -73,7 +73,7 @@ footer { background: var(--cera-2); color: var(--folha-3); padding: 22px var(--b
   .castical svg { width: 118%; margin-left: -18%; }
   #marcas text { font-size: 33px; }
   .castical { grid-column: 2; grid-row: 5 / 7; width: 100%; padding: 26px 0 30px; }
-  .noite, .duvidas { grid-template-columns: 1fr; }
+  .noite, .duvidas { grid-template-columns: minmax(0, 1fr); }
   .noite figure { min-height: 54svh; }
   .noite-texto { padding: 56px var(--borda); }
   .duvidas-texto { padding: 88px var(--borda) 56px; }
