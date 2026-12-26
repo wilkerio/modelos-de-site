@@ -13,17 +13,19 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 
 .castical { align-self: end; justify-self: center; width: min(100%, 440px); }
 .castical svg { display: block; width: 100%; height: auto; max-height: 84svh; overflow: visible; }
-#cera { fill: var(--cera); }
-#tracos { stroke: #4d0a18; stroke-width: 2; fill: none; opacity: .8; }
-#pingos { fill: #a3283b; }
+#cera, #pingos { fill: var(--cera); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+#tracos { stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; fill: none; }
+#pingos { fill: #a5293d; stroke-width: 2.4; }
 #marcas line { stroke: var(--tinta); stroke-width: 2; }
 #marcas text { font: 500 21px var(--corpo); fill: var(--tinta); }
 #marcas .passou { opacity: .32; }
 .pavio { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; }
 #fogo path[class^="chama"] { transform-box: fill-box; transform-origin: 50% 100%; animation: tremula 1.9s ease-in-out infinite; }
-.chama-fora { fill: #d9822b; }
-.chama-dentro { fill: #f8e6b0; animation-duration: 1.4s !important; }
-.prato path { fill: var(--musgo); stroke: var(--musgo); stroke-width: 12; stroke-linejoin: round; }
+.raios { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 50%; animation: clareia 3.4s ease-in-out infinite; }
+@keyframes clareia { 0%, 100% { transform: scale(1); opacity: .8; } 40% { transform: scale(1.045); opacity: .55; } 70% { transform: scale(.98); opacity: .9; } }
+.chama-fora { fill: #e0923a; stroke: var(--tinta); stroke-width: 3; }
+.chama-dentro { fill: #fbeebf; animation-duration: 1.4s !important; }
+.prato path { fill: var(--folha-2); stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .prato path[fill="none"] { fill: none; }
 .sombra { fill: var(--tinta); opacity: .2; }
 
@@ -51,6 +53,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 .duvidas figure { min-height: 100%; }
 .duvidas picture { position: absolute; inset: 0 0 0 auto; width: 45%; }
 .duvidas img { object-position: 22% 50%; }
+.castical { padding-bottom: 26px; }
 
 .fim { background: var(--cera); color: var(--folha-3); text-align: center; padding: clamp(80px, 14vh, 150px) var(--borda); display: grid; gap: 24px; justify-items: center; }
 .fim h2 { max-width: 15em; }
@@ -59,12 +62,14 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 footer { background: var(--cera-2); color: var(--folha-3); padding: 22px var(--borda); text-align: center; font-size: 1.02rem; }
 
 @media (max-width: 760px) {
-  .vela { grid-template-columns: 1fr; padding-top: 56px; gap: 0; }
+  .vela { grid-template-columns: 1fr; padding-top: 88px; gap: 40px; min-height: 0; }
   .vela-texto { padding-bottom: 20px; }
-  .castical { width: min(74vw, 300px); }
+  .castical { width: min(70vw, 270px); padding-top: 40px; }
   .noite, .duvidas { grid-template-columns: 1fr; }
-  .noite figure { min-height: 64svh; }
-  .noite-texto, .duvidas-texto { padding: 56px var(--borda); }
+  .noite figure { min-height: 54svh; }
+  .noite-texto { padding: 56px var(--borda); }
+  .duvidas-texto { padding: 88px var(--borda) 56px; }
+  .duvidas img { object-position: 50% 60%; }
   .degraus li { margin-left: calc(var(--n, 0) * 7px); grid-template-columns: 3.7rem 1fr; gap: 12px; }
   .duvidas picture { position: static; width: 100%; display: block; height: 52svh; }
   .duvidas figure { order: 2; min-height: 0; }

@@ -14,7 +14,7 @@
 .gl .palco { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; }
 .gl .palco canvas { display: block; width: 100%; height: 100%; }
 .gl .folha { display: block; height: 140svh; min-height: 0; padding: 0; }
-.gl .folha:last-child { height: 185svh; }
+.gl .folha:last-child { height: 170svh; }
 .gl .folha figure { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
 .gl .folha .texto { position: sticky; top: 0; height: 100svh; width: 43vw; max-width: none; padding: var(--topo) 0 0 var(--borda); align-content: center; }
 .gl .folha[data-lado="dir"] .texto { margin-left: auto; width: 41vw; padding: var(--topo) var(--borda) 0 0; }
@@ -25,6 +25,7 @@
   .folha figure, .folha[data-lado="dir"] figure { min-height: 0; -webkit-mask: linear-gradient(0deg, transparent, #000 16%); mask: linear-gradient(0deg, transparent, #000 16%); }
   .folha img { height: 58svh; }
   .gl .folha .texto, .gl .folha[data-lado] .texto { width: 100%; padding: 0 var(--borda) max(26px, 4svh); margin: 0; align-content: end; }
+  .gl .folha:not(#inicio) .texto { align-content: start; padding-top: 64svh; }
   .gl .folha h1 { font-size: clamp(2.7rem, 13.4vw, 3.9rem); }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
