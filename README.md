@@ -6,6 +6,7 @@ As marcas e os textos são inventados. Nenhum modelo é de cliente real.
 
 | Data | Modelo | Ramo | Estilo |
 |---|---|---|---|
+| 26/12/2026 | [Pavio Longo](modelos/pavio-longo/) | Livraria noturna | Página de livro antigo, tinta e cera |
 | 25/12/2026 | [Fio de Dezembro](modelos/fio-de-dezembro/) | Instalação de luzes de Natal | Noite quente de festa, com letra de cartaz |
 | 25/12/2026 | [Vinte Graus](modelos/vinte-graus/) | Laboratório de fotografia analógica | Quarto escuro de luz vermelha |
 | 24/12/2026 | [Pão Pontual](modelos/pao-pontual/) | Padaria de fermentação natural | Painel de aeroporto |

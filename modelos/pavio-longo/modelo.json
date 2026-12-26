@@ -1,0 +1,13 @@
+{
+  "nome": "Pavio Longo",
+  "ramo": "Livraria noturna",
+  "estilo": "Página de livro antigo, tinta e cera",
+  "animacao": "A gravura a tinta vira lugar, a câmera entra e a folha vira em 3D",
+  "descricao": "Uma livraria que abre quando escurece. A tinta desenha a cena, a página vira, a vela mede sua leitura e o convite fecha com lacre de cera.",
+  "data": "2026-12-26",
+  "estudo": [
+    "https://www.awwwards.com/sites/the-manor",
+    "https://braziljournal.com/no-dia-do-livro-passe-a-noite-numa-livraria-de-rua",
+    "https://ggcrunchy.github.io/projects/GeometryArticles/PageCurl.html"
+  ]
+}
