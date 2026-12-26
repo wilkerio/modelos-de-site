@@ -1,0 +1,36 @@
+/* sem placa de vídeo: folhas paradas, foto de um lado e texto do outro */
+.livro { position: relative; }
+.palco { display: none; }
+.folha { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 100svh; padding-top: var(--topo); }
+.folha figure { height: 100%; min-height: 60svh; -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); overflow: hidden; }
+.folha picture { display: block; height: 100%; }
+.folha img { position: relative; height: calc(100svh - var(--topo)); }
+.folha .texto { padding: 40px var(--borda); display: grid; gap: 24px; justify-items: start; max-width: 720px; }
+.folha[data-lado="esq"] .texto { order: -1; }
+.folha[data-lado="dir"] figure { -webkit-mask: linear-gradient(270deg, transparent, #000 14%); mask: linear-gradient(270deg, transparent, #000 14%); }
+.texto p { max-width: 31em; }
+
+/* com placa de vídeo: a tela é a folha */
+.gl .palco { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; }
+.gl .palco canvas { display: block; width: 100%; height: 100%; }
+.gl .folha { display: block; height: 140svh; min-height: 0; padding: 0; }
+.gl .folha:last-child { height: 185svh; }
+.gl .folha figure { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
+.gl .folha .texto { position: sticky; top: 0; height: 100svh; width: 43vw; max-width: none; padding: var(--topo) 0 0 var(--borda); align-content: center; }
+.gl .folha[data-lado="dir"] .texto { margin-left: auto; width: 41vw; padding: var(--topo) var(--borda) 0 0; }
+
+@media (max-width: 700px) {
+  .folha { grid-template-columns: 1fr; min-height: 0; }
+  .folha .texto, .folha[data-lado] .texto { order: 2; padding: 28px var(--borda) 56px; gap: 18px; }
+  .folha figure, .folha[data-lado="dir"] figure { min-height: 0; -webkit-mask: linear-gradient(0deg, transparent, #000 16%); mask: linear-gradient(0deg, transparent, #000 16%); }
+  .folha img { height: 58svh; }
+  .gl .folha .texto, .gl .folha[data-lado] .texto { width: 100%; padding: 0 var(--borda) max(26px, 4svh); margin: 0; align-content: end; }
+  .gl .folha h1 { font-size: clamp(2.7rem, 13.4vw, 3.9rem); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .gl .folha h1 { font-size: 4rem; }
+  .gl .folha h2 { font-size: 3rem; }
+}
+@media (min-width: 701px) and (max-height: 740px) {
+  .gl .folha h1 { font-size: clamp(3rem, 11svh, 5rem); }
+}
