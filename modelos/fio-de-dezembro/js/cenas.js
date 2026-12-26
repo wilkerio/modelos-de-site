@@ -69,7 +69,7 @@ if (vivo) {
   let agora = 0, antes = -1, mexeu = true; ouvir(() => { mexeu = true; });
   quandoVisivel(sec, (t) => {
     const s = parte(sec) * 4, vez = Math.min(3, Math.floor(s));
-    if (vez !== agora) { itens[agora].classList.remove("agora"); itens[vez].classList.add("agora"); agora = vez; }
+    if (vez !== agora) { itens[agora].classList.remove("agora"); itens[vez].classList.add("agora"); agora = vez; itens.forEach((l, k) => l.classList.toggle("foi", k < vez)); }
     const noite = suave(1.35, 2.1, s) * (1 - suave(2.8, 3.12, s)), acesa = limita((s - 1.2) / .9) * (1 - suave(2.75, 2.95, s));
     if (luz) sec.classList.toggle("escuro", noite > .45);
     if (!luz || (Math.abs(s - antes) < .001 && !mexeu && !luz.sujo && (estado.ritmo === "fixa" || acesa === 0))) return;

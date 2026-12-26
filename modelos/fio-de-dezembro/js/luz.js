@@ -48,7 +48,9 @@ vec3 cena(sampler2D foto, vec4 q, vec4 tapa, vec3 cfg, float prog){
   vec3 pes = vec3(.3,.59,.11);
   float lado = max(max(dot(textureLod(foto,uv+vec2(.009,0.),2.5).rgb,pes), dot(textureLod(foto,uv-vec2(.009,0.),2.5).rgb,pes)),
                    max(dot(textureLod(foto,uv+vec2(0.,.013),2.5).rgb,pes), dot(textureLod(foto,uv-vec2(0.,.013),2.5).rgb,pes)));
-  float perto = smoothstep(.0,.1, lum-lado)*smoothstep(.25,.5,c.r);
+  float perto = smoothstep(.02,.14, lum-lado)*smoothstep(.42,.72,c.r);
+  // na rua, só o varal do fundo: o mato da beirada fica da cor dele
+  if(tapa.x<1.) perto *= smoothstep(.34,.4,uv.x)*(1.-smoothstep(.66,.7,uv.x))*smoothstep(.56,.6,uv.y);
   peso *= mix(1., perto, uVarias);
   vec3 tingida = mix(c, mix(lum*cor*1.45, vec3(1.), smoothstep(.82,1.,lum)*.75), peso);
   float brilho = max(0., quente(b3)-.03);
