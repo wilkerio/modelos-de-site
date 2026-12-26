@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavio Longo, a livraria que abre quando escurece</title>
+<meta name="description" content="Livraria noturna com salão de livros antigos, leitura em voz alta e convite fechado com cera. Modelo demonstrativo da Wilker Digital.">
+<meta name="theme-color" content="#ddd0b4">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&amp;family=Grenze+Gotisch:wght@400..700&amp;family=Petit+Formal+Script&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/livro.css">
+<link rel="stylesheet" href="css/casa.css">
+<link rel="stylesheet" href="css/carta.css">
+<script type="module" src="js/inicio.js"></script>
+</head>
+<body>
+<a class="pular" href="#salao">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 20 32" aria-hidden="true"><path class="chama" d="M10 0c5 6 6 8 6 11a6 6 0 0 1-12 0c0-3 1-5 6-11z"/><path d="M4 19h12v13H4z"/></svg>Pavio Longo</a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Índice</button>
+  <nav id="menu" aria-label="Índice">
+    <a href="#salao">O salão</a>
+    <a href="#vela">A vela</a>
+    <a href="#noite">A noite</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a class="fita" href="#convite">Convite</a>
+  </nav>
+</header>
+<main>
+<div class="livro">
+  <div class="palco" aria-hidden="true"><canvas></canvas></div>
+  <section class="folha" id="inicio" data-lado="esq" data-foco=".47 .60" data-nivel=".06 .62 .34">
+    <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Castelo de pedra cercado de neblina, no fim de um caminho calçado" width="1600" height="1067" crossorigin="anonymous" fetchpriority="high"></picture></figure>
+    <div class="texto">
+      <h1>A livraria que abre quando escurece.</h1>
+      <p>Das seis da tarde às duas da manhã, uma casa de livros para quem só consegue ler quando o mundo cala.</p>
+      <p class="acoes"><a class="botao" href="#convite">Receber meu convite</a><a class="liga" href="#salao">Virar a página</a></p>
+    </div>
+  </section>
+  <section class="folha" id="salao" data-lado="dir" data-foco=".47 .62" data-nivel=".03 .42 .06">
+    <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1783945733752-53c02b16434a?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=55"><img src="https://images.unsplash.com/photo-1783945733752-53c02b16434a?auto=format&amp;fit=crop&amp;w=1600&amp;h=1000&amp;q=50" alt="Salão escuro com paredes de livros do chão ao teto" width="1600" height="1000" crossorigin="anonymous" loading="lazy"></picture></figure>
+    <div class="texto">
+      <h2>Entre. Ninguém vai perguntar o que você procura.</h2>
+      <p>Aqui as paredes são de livro, do chão ao teto. Puxe um pela lombada, sente onde couber e leve o tempo que a noite tiver.</p>
+    </div>
+  </section>
+  <section class="folha" id="trilhos" data-lado="esq" data-foco=".48 .58" data-nivel=".05 .60 .5">
+    <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1739713894596-21d995639af0?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1739713894596-21d995639af0?auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Trem a vapor chegando pela neblina, entre árvores sem folhas" width="1600" height="1067" crossorigin="anonymous" loading="lazy"></picture></figure>
+    <div class="texto">
+      <h2>Um livro para partir.</h2>
+      <p>Na estante Trilhos moram as viagens. Quase todas começam do mesmo jeito: plataforma vazia, um apito ao longe e alguém que decide embarcar.</p>
+    </div>
+  </section>
+  <section class="folha" id="mata" data-lado="dir" data-foco=".18 .62" data-nivel=".04 .36 .42">
+    <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1610129142564-79956dcecc7b?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1610129142564-79956dcecc7b?auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Trilha clara que some dentro de uma mata com névoa" width="1600" height="1067" crossorigin="anonymous" loading="lazy"></picture></figure>
+    <div class="texto">
+      <h2>Outro para se perder.</h2>
+      <p>Na estante Mata ficam as lendas, os bichos e os caminhos que somem. Convém ler perto de alguém.</p>
+    </div>
+  </section>
+</div>
+
+<section class="vela" id="vela">
+  <svg class="rasgo" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22l46-6 38 9 61-13 52 8 70-11 44 12 83-7 39-8 77 14 58-9 66 6 49-12 81 10 57-5 72 9 41-12 88 8 53-6 67 11 48-10 79 5 62-8 44 11 65-6V40z"/></svg>
+  <div class="vela-texto">
+    <h2>Quanto livro cabe em uma vela?</h2>
+    <p>Antes do relógio, muita gente media a noite pela cera. Diga quantas horas você tem hoje e veja até onde a história vai.</p>
+    <label for="horas">Tenho <output id="horas-diz" for="horas">3 horas</output></label>
+    <input id="horas" type="range" min="1" max="8" step="1" value="3">
+    <div class="indica" aria-live="polite">
+      <p class="paginas"><strong id="paginas">120</strong> páginas</p>
+      <p id="indicacao">Uma novela curta, daquelas que terminam na mesma noite em que começam.</p>
+    </div>
+    <p class="nota">Conta feita com 40 páginas por hora, o passo de quem lê sem pressa.</p>
+  </div>
+  <div class="castical" aria-hidden="true">
+    <svg viewBox="0 0 420 640">
+      <g class="sombra"><path d="M70 604c60-22 220-22 280 0-60 20-220 20-280 0z"/></g>
+      <g id="marcas"></g>
+      <g id="corpo">
+        <path id="cera" d=""/>
+        <path id="tracos" d=""/>
+        <path id="pingos" d=""/>
+      </g>
+      <g id="fogo"><path class="pavio" d="M210 6c-2-10 3-16 1-26"/><path class="chama-fora" d="M210-104c30 36 34 56 34 70a34 34 0 0 1-68 0c0-14 4-34 34-70z"/><path class="chama-dentro" d="M210-66c14 18 16 27 16 35a16 16 0 0 1-32 0c0-8 2-17 16-35z"/></g>
+      <g class="prato"><path d="M96 584h228l-22 34H118z"/><path d="M324 590c50-14 62 34 10 26" fill="none"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="noite" id="noite">
+  <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1784232816053-043e2303265e?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1784232816053-043e2303265e?auto=format&amp;fit=crop&amp;w=1000&amp;h=1400&amp;q=50" alt="Escada em caracol de ferro entre estantes de uma biblioteca antiga" width="1000" height="1400" loading="lazy"></picture></figure>
+  <div class="noite-texto">
+    <h2>A noite, degrau por degrau</h2>
+    <ol class="degraus">
+      <li><time>18h</time><div><h3>A porta abre</h3><p>As lanternas acendem antes da primeira visita.</p></div></li>
+      <li><time>20h</time><div><h3>Leitura em voz alta</h3><p>Um conto inteiro, do começo ao fim, para quem quiser ouvir.</p></div></li>
+      <li><time>22h</time><div><h3>Hora do silêncio</h3><p>Conversa, só por bilhete. O papel fica no balcão.</p></div></li>
+      <li><time>0h</time><div><h3>Chá e pão</h3><p>Na mesa comprida, longe das estantes.</p></div></li>
+      <li><time>2h</time><div><h3>Última vela</h3><p>Quem não terminou deixa a página marcada e volta amanhã.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="convite" id="convite">
+  <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1637793492728-0cb7af658e69?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1637793492728-0cb7af658e69?auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Coruja pousada em um galho, com a mata azul da noite atrás" width="1600" height="1067" loading="lazy"></picture></figure>
+  <div class="convite-texto">
+    <h2>Só falta o seu nome.</h2>
+    <p>Escreva e veja a tinta correr. Depois feche a carta com cera.</p>
+    <label for="nome">Nome na carta</label>
+    <input id="nome" type="text" maxlength="22" autocomplete="off" placeholder="Seu nome">
+    <button class="botao" id="fechar" type="button">Fechar com cera</button>
+    <p class="nota">A carta existe só nesta tela. Nada é enviado nem guardado.</p>
+  </div>
+  <div class="carta" id="carta">
+    <div class="dobra meio">
+      <p class="saudacao">Boa noite,<br><span id="escrito" class="escrito">quem lê até tarde</span></p>
+      <p>A porta fica aberta das seis da tarde às duas da manhã. Traga um casaco, um título na cabeça e nenhuma pressa.</p>
+    </div>
+    <div class="dobra cima" aria-hidden="true"><i class="frente"></i><i class="verso"></i></div>
+    <div class="dobra baixo"><div class="frente"><p>A primeira vela é por nossa conta.</p><p class="assina">Pavio Longo</p></div><i class="verso"></i></div>
+    <svg class="lacre" viewBox="0 0 120 120" aria-hidden="true"><path class="cera" d="M60 4c14-3 24 7 34 12 11 6 19 16 18 30-1 11 6 20 1 33-5 14-19 17-28 26-10 9-23 13-37 8-12-4-25-5-33-17C7 85 8 72 5 59 2 44 11 34 20 24 31 12 44 7 60 4z"/><circle cx="60" cy="60" r="38"/><path class="selo" d="M60 30c10 12 13 17 13 24a13 13 0 0 1-26 0c0-7 3-12 13-24zM49 72h22v18H49z"/></svg>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <svg class="rasgo" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22l46-6 38 9 61-13 52 8 70-11 44 12 83-7 39-8 77 14 58-9 66 6 49-12 81 10 57-5 72 9 41-12 88 8 53-6 67 11 48-10 79 5 62-8 44 11 65-6V40z"/></svg>
+  <div class="duvidas-texto">
+    <h2>Perguntas de quem chega cedo</h2>
+    <details open><summary>Vela perto de livro não é perigoso?</summary><p>Por isso elas ficam dentro de lanternas de vidro, longe das estantes. Na mesa de leitura, a luz é de lâmpada fraca.</p></details>
+    <details><summary>Preciso comprar alguma coisa?</summary><p>Não. Dá para sentar, ler e ir embora. Se o livro grudar em você, o balcão fica perto da porta.</p></details>
+    <details><summary>Posso ir só para ouvir a leitura?</summary><p>Pode. A leitura das oito é aberta, e chegar no meio também vale.</p></details>
+    <details><summary>Vocês compram livro usado?</summary><p>Compramos e trocamos. Traga a pilha antes das oito, quando o salão ainda está calmo.</p></details>
+    <details><summary>E se eu dormir na poltrona?</summary><p>Acontece toda semana. A gente cobre com uma manta e acorda você na última vela.</p></details>
+  </div>
+  <figure><picture><source media="(max-width: 700px)" srcset="https://images.unsplash.com/photo-1576260735040-0161203bab23?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=60"><img src="https://images.unsplash.com/photo-1576260735040-0161203bab23?auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Vela acesa dentro de uma lanterna, ao lado de livros antigos" width="1600" height="1067" loading="lazy"></picture></figure>
+</section>
+
+<section class="fim" id="fim">
+  <h2>A sua história também pode abrir assim.</h2>
+  <p>Este site é um modelo. A Wilker Digital faz um com a cara do seu negócio.</p>
+  <a class="botao claro" href="https://wa.me/5561992495005?text=Quero%20um%20site%20no%20estilo%20do%20Pavio%20Longo">Quero um site assim</a>
+</section>
+</main>
+<footer>
+  <p>Modelo demonstrativo criado pela <a href="https://wilkerdigital.com.br">Wilker Digital</a>. Marca e textos inventados.</p>
+</footer>
+</body>
+</html>
