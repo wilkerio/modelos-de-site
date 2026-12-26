@@ -17,7 +17,7 @@ export function vela() {
   let marcas = "";
   for (let h = 1; h <= HORAS; h++) {
     const y = TOPO + h * PASSO;
-    marcas += `<g data-h="${h}"><line x1="286" x2="${h % 2 ? 306 : 318}" y1="${y}" y2="${y}"/><text x="328" y="${y + 7}">${h} h</text></g>`;
+    marcas += `<g data-h="${h}"><line x1="342" x2="${h % 2 ? 358 : 368}" y1="${y}" y2="${y}"/><text x="378" y="${y + 7}">${h} h</text></g>`;
   }
   q("marcas").innerHTML = marcas;
   let atual = 0, alvo = 0, quadro = 0;

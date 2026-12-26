@@ -18,6 +18,7 @@ export function carta() {
       escrito.append(l);
     });
     antes = texto;
+    document.getElementById("para").textContent = "Para " + texto;
     // nome comprido diminui para caber na linha
     escrito.style.fontSize = "";
     const cabe = escrito.parentElement.clientWidth, tem = escrito.scrollWidth;
