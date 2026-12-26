@@ -10,7 +10,7 @@
 #lugar-rua img{object-position:0 40%;transform:scale(1.25);transform-origin:0 40%}
 .lugares figure{overflow:hidden}
 
-.vivo .lugares{height:430vh}
+.vivo .lugares{height:400vh}
 .vivo .lugares .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noite)}
 .vivo .lugares .cena{display:block}
 .vivo .lugares ol{display:block;height:100%}

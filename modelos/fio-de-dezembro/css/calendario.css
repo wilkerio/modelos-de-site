@@ -7,7 +7,7 @@
 .meses h3{font-size:1.15rem;font-weight:650;line-height:1.4}
 .meses .frase{margin-bottom:5px}
 .meses li div p:last-child{max-width:48ch}
-.vivo .calendario{height:330vh}
+.vivo .calendario{height:295vh}
 .vivo .calendario .palco{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
 .vivo .calendario .luz{left:0}
 .vivo .calendario .luz img{opacity:0}
@@ -23,7 +23,7 @@
   .vivo .meses ol{margin-top:auto}
   .calendario .luz{left:0;opacity:.35}
   .vivo .calendario .luz{opacity:1}
-  .vivo .calendario .luz::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#a6cbd2 40%,#a6cbd200);transition:opacity .5s}
-  .vivo .calendario.escuro .luz::after{background:linear-gradient(0deg,#0b2230 40%,#0b223000)}
+  .vivo .calendario .luz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6aa3b2 110px,#6aa3b200 230px),linear-gradient(0deg,#a6cbd2 36%,#a6cbd200 60%)}
+  .vivo .calendario.escuro .luz::after{background:linear-gradient(180deg,#0b2230 110px,#0b223000 230px),linear-gradient(0deg,#0b2230 32%,#0b223000 56%)}
 }
 @media (max-height:720px) and (min-width:821px){.vivo .meses{padding-top:80px;padding-bottom:20px}.vivo .meses h2{font-size:clamp(2rem,3.6vw,3rem)}.meses li{padding:11px 0}}

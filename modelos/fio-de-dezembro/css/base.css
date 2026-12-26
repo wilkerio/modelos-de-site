@@ -44,6 +44,7 @@ canvas.pronta{opacity:1}
 
 @media (max-width:820px){
   .abre{display:block;min-height:44px;padding:0 6px;background:none;border:0;font-weight:600;cursor:pointer}
+  .grupo{display:grid;grid-template-columns:1fr 1fr}.grupo>span{grid-column:1/-1}
   .topo{gap:12px;padding:10px 20px}
   .topo .marca{font-size:1.3rem}
   .topo .botao{padding:0 14px;font-size:.95rem}
